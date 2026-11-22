@@ -388,5 +388,15 @@ class SecurePackaging(unittest.TestCase):
             smoke.verify(unsafe, self.version, self.base / "unsafe-smoke")
 
 
+class PublishedGateDigest(unittest.TestCase):
+    # The package ships both files, so a reader checks the gate against the digest
+    # beside it. `relkit update` rewrites only the gate, which left this digest
+    # naming the first projection through every later update.
+    def test_shipped_digest_names_the_tracked_release_gate(self):
+        gate = ROOT / ".github/relkit.pyz"
+        recorded = (ROOT / ".github/relkit.pyz.sha256").read_text(encoding="ascii").split()
+        self.assertEqual(recorded, [hashlib.sha256(gate.read_bytes()).hexdigest(), "relkit.pyz"])
+
+
 if __name__ == "__main__":
     unittest.main()
