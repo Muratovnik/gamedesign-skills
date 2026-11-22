@@ -13,8 +13,9 @@ is an existing release record. For a future candidate, choose the intended
 version, update `VERSION` and `CHANGELOG.md`, and finish the source changes from
 the repository root. Before preparation, commit those files and all other
 candidate source changes; the checkout must be clean because the candidate is
-pinned to a Git revision. The project-native tool is Release Kit 0.31.0. Inspect
-its supported interface without preparing a candidate:
+pinned to a Git revision. The project-native tool is the Release Kit pinned in
+`.github/relkit.pyz`; `--version` names it. Inspect its supported interface
+without preparing a candidate:
 
 ```text
 python .github/relkit.pyz --version
