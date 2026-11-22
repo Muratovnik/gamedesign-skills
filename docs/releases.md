@@ -87,6 +87,7 @@ The result records publication status and the tool's receipts. Verify the
 published source revision and both configured assets before treating the
 release as complete. For a recorded attempt that was interrupted, inspect its
 status and follow the native tool's `resume` procedure; do not prepare a second
-candidate from an unknown partial state. The project-pinned
-[Release Kit local-release guide](https://github.com/Muratovnik/release-kit/blob/v0.31.0/docs/local-releases.md)
-covers the native release lifecycle and interrupted attempts.
+candidate from an unknown partial state. The
+[Release Kit local-release guide](https://github.com/Muratovnik/release-kit/blob/main/docs/local-releases.md)
+covers the native release lifecycle and interrupted attempts; for the pinned
+tool's exact behavior, open the same file at the tag that `--version` names.
