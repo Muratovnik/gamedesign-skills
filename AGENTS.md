@@ -46,6 +46,23 @@ automatic discovery based on an explicit file read. Changes to client settings,
 live installations or publication are separate actions and require the owner's
 authorization.
 
+## Checks
+
+Run the level of your role, not the largest you can start. A worker on one task
+stops at `handoff`; whoever integrates the work runs `integration` once, on the
+integrated head; the release session runs `release`.
+
+| Level | Command | Covers |
+|---|---|---|
+| `edit` | `python -B -m unittest discover -s <its directory> -p "test_*.py"` | the tests of the example or tool you changed |
+| `handoff` | `python -B tools/check.py`, the tests of each directory the task changed, and `git diff --check` | structure, links, schemas, generated metadata and what the task changed |
+| `integration` | every command under "Run the maintainer checks" in `CONTRIBUTING.md` | the structure check and all test directories |
+| `release` | the commands of `docs/releases.md` | archive preparation, the publication audit and the smoke |
+
+Documents are `docs/` and the root `*.md` files. A change to these alone runs
+`python -B tools/check.py` and no tests. Skills, examples, `catalog.json` and
+generated projections are not documents: tests read them.
+
 ## Changes
 
 Preserve unrelated work. Do not reset, clean, stash or mutate files outside the
