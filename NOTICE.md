@@ -62,7 +62,8 @@ The native qualification workflow obtains Codex CLI 0.159.2 and Claude Code
 package refers to [Anthropic's legal agreements](https://code.claude.com/docs/en/legal-and-compliance)
 and is not licensed here as MIT. Neither client binary is redistributed.
 
-The repository pins [Release Kit](https://github.com/Muratovnik/release-kit)
-0.31.0 as `.github/relkit.pyz` for publication checks. It is separately licensed
-under MIT; its full license and author notice are included in the zipapp's
-distribution metadata. It is maintainer tooling, outside the installed skills.
+The repository pins [Release Kit](https://github.com/Muratovnik/release-kit) in
+`.github/relkit.pin` for publication checks. The accompanying shell and PowerShell
+wrappers verify the release archive before running it. The download includes
+Release Kit's MIT license and author notice. It is maintainer tooling, outside
+the installed skills.

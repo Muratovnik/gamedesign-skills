@@ -216,8 +216,9 @@ class SecurePackaging(unittest.TestCase):
         (root / "tools").mkdir()
         (root / "tools/package.py").write_text("public tool\n", encoding="utf-8")
         (root / ".github").mkdir()
-        (root / ".github/relkit.pyz").write_bytes(b"public release gate")
-        (root / ".github/relkit.pyz.sha256").write_text("release gate digest\n", encoding="ascii")
+        (root / ".github/relkit").write_bytes(b"public shell wrapper")
+        (root / ".github/relkit.ps1").write_bytes(b"public PowerShell wrapper")
+        (root / ".github/relkit.pin").write_text("format 1\n", encoding="ascii")
         (root / ".github/private-metadata.json").write_text("private metadata", encoding="utf-8")
         (root / ".github/workflows").mkdir()
         (root / ".github/workflows/check.yml").write_text("public workflow\n", encoding="utf-8")
@@ -239,11 +240,23 @@ class SecurePackaging(unittest.TestCase):
         root = self._source()
         actual = {path.relative_to(root).as_posix() for path in package.members(root)}
         self.assertEqual(actual, {
-            ".betterleaks.toml", ".github/relkit.pyz", ".github/relkit.pyz.sha256",
+            ".betterleaks.toml", ".github/relkit", ".github/relkit.pin", ".github/relkit.ps1",
             ".github/workflows/check.yml", ".gitignore", "AGENTS.md", "README.md",
             "SECURITY.md", "VERSION", "catalog.json", "docs/public.md", "relkit.toml",
             "tools/package.py",
         })
+
+    def test_archive_preserves_executable_shell_wrapper(self):
+        root = self._source()
+        archive = self.base / "source.zip"
+        package.build(root, archive)
+        with zipfile.ZipFile(archive) as built:
+            shell = built.getinfo("game-design/.github/relkit")
+            pin = built.getinfo("game-design/.github/relkit.pin")
+            powershell = built.getinfo("game-design/.github/relkit.ps1")
+            self.assertEqual(shell.external_attr >> 16, 0o100755)
+            self.assertEqual(pin.external_attr >> 16, 0o100644)
+            self.assertEqual(powershell.external_attr >> 16, 0o100644)
 
     def test_only_generated_agents_marketplace_is_public(self):
         root = self._source()
@@ -386,16 +399,6 @@ class SecurePackaging(unittest.TestCase):
         (unsafe / "SHA256SUMS").write_text(f"{digest}  {unsafe_name}\n", encoding="ascii")
         with self.assertRaisesRegex(ValueError, "Unsafe archive member path"):
             smoke.verify(unsafe, self.version, self.base / "unsafe-smoke")
-
-
-class PublishedGateDigest(unittest.TestCase):
-    # The package ships both files, so a reader checks the gate against the digest
-    # beside it. `relkit update` rewrites only the gate, which left this digest
-    # naming the first projection through every later update.
-    def test_shipped_digest_names_the_tracked_release_gate(self):
-        gate = ROOT / ".github/relkit.pyz"
-        recorded = (ROOT / ".github/relkit.pyz.sha256").read_text(encoding="ascii").split()
-        self.assertEqual(recorded, [hashlib.sha256(gate.read_bytes()).hexdigest(), "relkit.pyz"])
 
 
 if __name__ == "__main__":

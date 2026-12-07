@@ -32,7 +32,7 @@ jobs:
       - run: python -B -m unittest discover -s examples/analysis-lab -p 'test_*.py' -v
       - run: python -B -m unittest discover -s examples/godot-episode -p 'test_*.py' -v
       - run: python -B -m unittest discover -s examples/design-studies/harbour-of-echoes -p 'test_*.py' -v
-      - run: python .github/relkit.pyz audit --history
+      - run: .github/relkit audit --history
       - name: Read source version
         id: version
         shell: python

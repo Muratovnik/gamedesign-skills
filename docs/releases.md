@@ -3,7 +3,7 @@
 **Status: current.**
 
 This procedure is for maintainers preparing a Game Design source release. The
-repository's pinned project-native Release Kit in `.github/relkit.pyz` reads
+repository's Release Kit wrapper `.github/relkit` runs the pinned version, which reads
 `relkit.toml`; that configuration defines the archive assets, local checks,
 smoke test, owner audit and required publication guard. Use this repository
 entry point so the configured policy is applied.
@@ -14,13 +14,15 @@ version, update `VERSION` and `CHANGELOG.md`, and finish the source changes from
 the repository root. Before preparation, commit those files and all other
 candidate source changes; the checkout must be clean because the candidate is
 pinned to a Git revision. The project-native tool is the Release Kit pinned in
-`.github/relkit.pyz`; `--version` names it. Inspect its supported interface
+`.github/relkit.pin`. The wrappers verify and cache the release archive the first
+time they run. In PowerShell, use `./.github/relkit.ps1` for the commands below.
+Inspect the installed version and supported interface
 without preparing a candidate:
 
 ```text
-python .github/relkit.pyz --version
-python .github/relkit.pyz release --help
-python .github/relkit.pyz audit --help
+.github/relkit --version
+.github/relkit release --help
+.github/relkit audit --help
 ```
 
 These commands print the pinned tool version and available options. They do not
@@ -39,15 +41,15 @@ are also configured to run during candidate preparation.
 
 ```text
 git status --short
-python .github/relkit.pyz audit --history --owner
+.github/relkit audit --history --owner
 ```
 
-Run from the repository root with Python 3.11 or newer and the development
-dependencies installed from `requirements-dev.txt`. On Windows, use
-`.venv\Scripts\python.exe` in place of `python` when working in the
-repository's virtual environment. `git status --short` must print no paths
-before the audit; the audit must pass before candidate preparation. Passing it does not
-establish human experience, automatic discovery or model effectiveness.
+Run from the repository root. Start candidate preparation with the project's
+Python 3.11+ virtual environment active and the development dependencies installed
+as described in [Contributing](../CONTRIBUTING.md#run-the-maintainer-checks).
+Release Kit runs the configured Python checks using the interpreter on PATH.
+`git status --short` must print no paths before the audit, and the audit must pass
+before candidate preparation.
 
 ## Prepare and review a candidate
 
@@ -58,8 +60,8 @@ candidate for review. The configured assets are
 matches the reviewed `VERSION` and changelog entry.
 
 ```text
-python .github/relkit.pyz release prepare <version>
-python .github/relkit.pyz release plan <version>
+.github/relkit release prepare <version>
+.github/relkit release plan <version>
 ```
 
 Replace `<version>` with the intended stable version (without a leading `v`)
@@ -80,7 +82,7 @@ publication guard. The GitHub publisher also needs the configured repository
 and sufficient access.
 
 ```text
-python .github/relkit.pyz release run <version> --publish --plan-hash <plan-hash>
+.github/relkit release run <version> --publish --plan-hash <plan-hash>
 ```
 
 The result records publication status and the tool's receipts. Verify the

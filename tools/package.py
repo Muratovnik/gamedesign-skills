@@ -41,7 +41,7 @@ PUBLIC_ROOT_DIRECTORIES = frozenset({
     "tools",
 })
 PUBLIC_NESTED_FILES = frozenset({".agents/plugins/marketplace.json"})
-PUBLIC_GITHUB_FILES = frozenset({"relkit.pyz", "relkit.pyz.sha256"})
+PUBLIC_GITHUB_FILES = frozenset({"relkit", "relkit.pin", "relkit.ps1"})
 PUBLIC_GITHUB_DIRECTORIES = frozenset({"workflows"})
 
 # These names denote local state or development/client material wherever they
@@ -227,7 +227,8 @@ def build(root: Path, output: Path) -> dict:
             info = zipfile.ZipInfo("game-design/" + relative, date_time=(2026, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16
+            mode = 0o100755 if relative == ".github/relkit" else 0o100644
+            info.external_attr = mode << 16
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
             inventory.append({"path": relative, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
     return {
