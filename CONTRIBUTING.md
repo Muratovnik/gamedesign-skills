@@ -12,15 +12,28 @@ alternative. Preserve expressive play without victory, permanent assistance,
 purposeful repetition and accepted endings where they fit the design. Do not
 turn one example into a universal requirement.
 
-## Run the maintainer checks
+## Prepare the development environment
 
-Use Python 3.11 or newer from the repository root. These checks use the isolated
-development dependencies in `requirements-dev.txt`; they do not run model
-comparisons or establish human experience. In Bash:
+Use Python 3.11 or newer from the repository root. Create the environment on
+first use and install dependencies again when `requirements-dev.txt` changes.
+In Bash:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
+```
+
+On Windows, create the environment with `py -3.11 -m venv .venv` and install
+with `.venv\Scripts\python -m pip install -r requirements-dev.txt`.
+
+## Run the maintainer checks
+
+Run these checks in the prepared environment. They cover structure and the
+named deterministic examples. Model comparisons and evidence of human
+experience are separate activities. Use `.venv\Scripts\python` on Windows in
+the commands below.
+
+```bash
 .venv/bin/python -B tools/check.py
 .venv/bin/python -B -m unittest discover -s tests -v
 .venv/bin/python -B -m unittest discover -s examples/adaptation -p 'test_*.py' -v
@@ -29,9 +42,6 @@ python3 -m venv .venv
 .venv/bin/python -B -m unittest discover -s examples/design-studies/harbour-of-echoes -p 'test_*.py' -v
 ```
 
-On Windows, create the environment with `py -3.11 -m venv .venv`, install with
-`.venv\Scripts\python -m pip install -r requirements-dev.txt`, then run the
-same checks by replacing `.venv/bin/python` with `.venv\Scripts\python`.
 `tools/check.py` checks local structure, links, schemas and generated metadata;
 the test commands check their named deterministic examples. The Godot-example
 tests check its report contract. Running its native engine check requires a

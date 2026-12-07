@@ -56,7 +56,7 @@ integrated head; the release session runs `release`.
 |---|---|---|
 | `edit` | `python -B -m unittest discover -s <its directory> -p "test_*.py"` | the tests of the example or tool you changed |
 | `handoff` | `python -B tools/check.py`, the tests of each directory the task changed, and `git diff --check` | structure, links, schemas, generated metadata and what the task changed |
-| `integration` | every command under "Run the maintainer checks" in `CONTRIBUTING.md` | the structure check and all test directories |
+| `integration` | the commands under "Run the maintainer checks" in `CONTRIBUTING.md`, using the prepared environment | the structure check and all test directories |
 | `release` | the commands of `docs/releases.md` | archive preparation, the publication audit and the smoke |
 
 Documents are `docs/` and the root `*.md` files. A change to these alone runs
