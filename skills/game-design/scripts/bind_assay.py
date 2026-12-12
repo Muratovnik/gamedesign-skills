@@ -15,7 +15,8 @@ import subprocess
 import sys
 
 
-BINDING = Path(__file__).resolve().parents[1] / "assets" / "assay-binding.json"
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+BINDINGS = (ASSETS / "assay-binding.json", ASSETS / "assay-binding-0.52.0.json")
 
 
 class BindingFailure(Exception):
@@ -24,7 +25,7 @@ class BindingFailure(Exception):
         self.reason, self.code = reason, code
 
 
-def checked_bytes(root: Path, relative: str, expected: str) -> bytes:
+def resource_bytes(root: Path, relative: str) -> bytes:
     path = root / relative
     try:
         resolved = path.resolve(strict=True)
@@ -32,39 +33,52 @@ def checked_bytes(root: Path, relative: str, expected: str) -> bytes:
             raise BindingFailure("resource_outside_root", relative)
         if any(p.is_symlink() for p in [path, *path.parents] if p != root and p.is_relative_to(root)):
             raise BindingFailure("symlink_resource", relative)
-        data = path.read_bytes()
+        return path.read_bytes()
     except PermissionError as exc:
         raise BindingFailure("permission_denied", relative) from exc
     except (FileNotFoundError, IsADirectoryError, NotADirectoryError, RuntimeError) as exc:
         raise BindingFailure("resource_unreadable", relative) from exc
+
+
+def checked_bytes(root: Path, relative: str, expected: str) -> bytes:
+    data = resource_bytes(root, relative)
     if hashlib.sha256(data).hexdigest() != expected:
         raise BindingFailure("resource_changed", relative, 1)
     return data
 
 
+def select_binding(root: Path) -> dict:
+    version_digest = hashlib.sha256(resource_bytes(root, "VERSION")).hexdigest()
+    for path in BINDINGS:
+        try:
+            binding = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise BindingFailure("binding_unreadable", str(exc)) from exc
+        if binding["identity_files"]["VERSION"] == version_digest:
+            return binding
+    raise BindingFailure("resource_changed", "VERSION", 1)
+
+
 def resolve(root: Path, method: str, resource: str, provider_state: str, read: bool = False) -> dict:
     if provider_state != "enabled":
         raise BindingFailure("provider_disabled", "The selected source route is disabled.")
-    try:
-        binding = json.loads(BINDING.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        raise BindingFailure("binding_unreadable", str(exc)) from exc
-    if method not in binding["owners"]:
-        raise BindingFailure("missing_required_peer", method)
     component = PurePosixPath(resource)
     if component.is_absolute() or ".." in component.parts or "\\" in resource:
         raise BindingFailure("invalid_resource_path", resource)
     prefix = f"skills/{method}/"
     relative = prefix + component.as_posix()
-    expected = binding["owners"][method]
-    if relative not in expected:
-        raise BindingFailure("unbound_resource", relative)
     try:
         root = root.expanduser().resolve(strict=True)
     except (OSError, RuntimeError) as exc:
         raise BindingFailure("root_unavailable", str(exc)) from exc
     if not root.is_dir():
         raise BindingFailure("root_unavailable", str(root))
+    binding = select_binding(root)
+    if method not in binding["owners"]:
+        raise BindingFailure("missing_required_peer", method)
+    expected = binding["owners"][method]
+    if relative not in expected:
+        raise BindingFailure("unbound_resource", relative)
     for path, digest in binding["identity_files"].items():
         checked_bytes(root, path, digest)
     owner_root = root / "skills" / method
@@ -127,12 +141,12 @@ def main() -> int:
     try:
         result = resolve(args.assay_root, args.method, args.resource, args.provider_state, args.read)
     except BindingFailure as exc:
-        print(json.dumps({"status": "incompatible" if exc.code == 1 else "unavailable", "reason": exc.reason, "detail": str(exc)}, ensure_ascii=False))
+        print(json.dumps({"status": "incompatible" if exc.code == 1 else "unavailable", "reason": exc.reason, "detail": str(exc)}))
         return exc.code
     except OSError as exc:
         print(json.dumps({"status": "unavailable", "reason": "resource_unreadable", "detail": str(exc)}))
         return 2
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(result, indent=2))
     return 0
 
 

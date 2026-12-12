@@ -39,8 +39,7 @@ class BindingBoundary(unittest.TestCase):
         self.root = Path(self.temp.name) / "renamed provider"
         self.root.mkdir()
         self.owner = "evidence-research"
-        self.original_binding = binder.BINDING
-        self.addCleanup(setattr, binder, "BINDING", self.original_binding)
+        self.addCleanup(setattr, binder, "BINDINGS", binder.BINDINGS)
         # Synthetic provider establishes the verifier's behavior. The separate
         # release receipt proves the real Assay checkout, never this fixture.
         import hashlib
@@ -54,8 +53,9 @@ class BindingBoundary(unittest.TestCase):
         binding = {"assay": {"commit": "test", "version": "test"},
                    "identity_files": {p: hashlib.sha256(d).hexdigest() for p, d in files.items() if not p.startswith("skills/")},
                    "owners": {self.owner: {p: hashlib.sha256(d).hexdigest() for p, d in files.items() if p.startswith("skills/")}}}
-        binder.BINDING = Path(self.temp.name) / "binding.json"
-        binder.BINDING.write_text(json.dumps(binding))
+        fixture_binding = Path(self.temp.name) / "binding.json"
+        fixture_binding.write_text(json.dumps(binding))
+        binder.BINDINGS = (fixture_binding,)
 
     def resolve(self, resource="SKILL.md", state="enabled"):
         return binder.resolve(self.root, self.owner, resource, state, read=True)

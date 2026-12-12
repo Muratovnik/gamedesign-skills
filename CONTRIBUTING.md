@@ -54,10 +54,16 @@ separately obtained Godot version; see the
 `VERSION` and `catalog.json` define release identity and the seven-entry
 inventory. If either changes, regenerate derived client projections with
 `python tools/render.py` and check them with `python tools/render.py --check`.
-Do not edit generated marketplace or plugin files by hand. The Assay binding is
-version-specific; review the dependency change and use its update tool with the
-explicit source root and intended revision instead of refreshing it to hide a
-compatibility failure.
+Keep marketplace and plugin files derived from the inventory.
+
+Review the source changes before adding an Assay revision. Generate its binding with
+`python -B tools/update_assay_binding.py --assay-root ASSAY_ROOT --revision COMMIT --output BINDING_PATH`.
+Supply a clean checkout of the exact reviewed commit and a path under
+`skills/game-design/assets/` for the new binding. Register the file in
+`skills/game-design/scripts/bind_assay.py` and update the
+[consumer contract](skills/game-design/references/consumer-and-assay-contract.md).
+Verify that the binder reads the affected methods and references from the real
+source revision.
 
 Keep maintenance tools and tests outside the seven runtime skill directories.
 No installer, automatic download, network callback or global hook runs when a

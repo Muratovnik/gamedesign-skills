@@ -6,19 +6,24 @@ second general research or engineering workflow.
 
 ## Bind an actual Assay source
 
-The current method dependency is the separately obtained complete Assay 0.17.2
-collection at commit `94c517b0aac9ba2575086bf9aead1cc828aadb0d`.
+Use a separately obtained complete Assay collection at one of these revisions.
+
+| Assay version | Exact source revision | Binding |
+| --- | --- | --- |
+| 0.52.0 | [`712487840f956956fed3484381d289227c2bea87`](https://github.com/Muratovnik/assay/tree/712487840f956956fed3484381d289227c2bea87) | [0.52.0](../assets/assay-binding-0.52.0.json) |
+| 0.17.2 | [`94c517b0aac9ba2575086bf9aead1cc828aadb0d`](https://github.com/Muratovnik/assay/tree/94c517b0aac9ba2575086bf9aead1cc828aadb0d) | [0.17.2](../assets/assay-binding.json) |
+
 The consumer supplies the permitted Game Design and Assay roots. Do not infer a
 cache path, scan the machine for a provider, download mutable main as a silent
 substitute or bypass a deliberately disabled provider.
 
 For the supported explicit-source route, use the file reader directly or the
-bounded verifier [bind_assay.py](../scripts/bind_assay.py). It accepts only the
-supplied root, checks the selected owner's release-specific resource bytes and
-can return the real text. The shipped [binding](../assets/assay-binding.json)
-contains hashes and paths, never copied general instructions.
-Identity includes `VERSION`, `catalog.toml` and the owning `LICENSE`; keep those
-files and the license notice when exporting method text into a permitted workspace.
+bounded verifier [bind_assay.py](../scripts/bind_assay.py). It selects a binding
+by the exact bytes of `VERSION`, checks `catalog.toml`, `LICENSE` and the
+selected owner's resource bytes, and checks `HEAD` in a Git checkout. It can
+return the verified text. The bindings contain hashes and paths. Keep the
+identity files and the license notice when exporting method text into a
+permitted workspace.
 
 ```sh
 python3 "$GAME_DESIGN_ROOT/skills/game-design/scripts/bind_assay.py" \
@@ -95,7 +100,7 @@ states with different consumers.
 ## Source basis
 
 This keeps the consumer contract aligned with Assay's
-[composition contract](https://github.com/Muratovnik/assay/blob/94c517b0aac9ba2575086bf9aead1cc828aadb0d/docs/explanation/skill-composition.md),
+[composition contract](https://github.com/Muratovnik/assay/blob/712487840f956956fed3484381d289227c2bea87/docs/explanation/skill-composition.md),
 which defines optional-peer metadata and distinguishes reading from execution. The
 [Agent Skills specification](https://agentskills.io/specification) defines the
 skill format, not cross-package installation. The explicit hash-bound route is

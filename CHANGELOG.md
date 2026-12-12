@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Verify the pinned Assay 0.52.0 source alongside the existing 0.17.2 source.
+
 ## [0.3.0](https://github.com/Muratovnik/gamedesign-skills/compare/v0.2.0...v0.3.0) (2026-10-29)
 
 ### Added

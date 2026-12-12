@@ -8,7 +8,7 @@ and access route, interpreter or engine, artifact schema, and game revision.
 | Component or route | Current boundary |
 | --- | --- |
 | Game Design | Version 0.3.0; use the complete source bundle |
-| Assay | The shipped binder requires 0.17.2 at commit `94c517b0aac9ba2575086bf9aead1cc828aadb0d`; it does not install Assay |
+| Assay | The explicit-source verifier supports the exact revisions of 0.52.0 and 0.17.2 listed in the [consumer contract](../skills/game-design/references/consumer-and-assay-contract.md) |
 | Python | Examples require Python 3.11 or newer; that does not establish other environment combinations |
 | Python packages | Development dependencies are listed in `requirements-dev.txt`; reading a skill downloads no package |
 | Godot | The included episode is checked with 4.7.2; this does not qualify other engines or arbitrary projects |

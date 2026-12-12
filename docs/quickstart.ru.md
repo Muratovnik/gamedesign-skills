@@ -88,11 +88,10 @@ python3 examples/adaptation/consumer.py \
 ## Assay для задач, которым он нужен
 
 Общие методы исследования и инженерии поддерживаются отдельно в Assay.
-Текущая привязка Game Design требует исходник Assay 0.17.2 с commit
-`94c517b0aac9ba2575086bf9aead1cc828aadb0d`; пакет его не устанавливает.
+Game Design проверяет исходники Assay 0.52.0 и 0.17.2 по точным ревизиям.
 Когда конкретной задаче нужен внешний метод, откройте
 [контракт потребителя и Assay](../skills/game-design/references/consumer-and-assay-contract.md)
-для проверки разрешённого источника и условий `--provider-state enabled`.
+и сверьте ревизию разрешённого источника и условия `--provider-state enabled`.
 
 Для других примеров — Godot, матрицы стратегий,
 [Ink](../examples/ink-episode/README.md) и

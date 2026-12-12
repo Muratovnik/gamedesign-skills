@@ -39,8 +39,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assay-root", required=True, type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    target = Path(__file__).resolve().parents[1] / "skills/game-design/assets/assay-binding.json"
+    target = args.output
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(build(args.assay_root, args.revision), indent=2) + "\n", encoding="utf-8", newline="\n")
     print(target)

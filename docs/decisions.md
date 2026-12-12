@@ -23,8 +23,9 @@ technical boundary changes that design decision. General research,
 implementation and evaluation procedures remain in the separately maintained
 [Assay project](https://github.com/Muratovnik/assay); Game Design uses the
 identity and selected owner resources recorded in its optional
-[Assay binding](../skills/game-design/assets/assay-binding.json). A reference
-earns its place when it changes the decision or artifact under discussion.
+[Assay bindings](../skills/game-design/references/consumer-and-assay-contract.md#bind-an-actual-assay-source).
+A reference earns its place when it changes the decision or artifact under
+discussion.
 
 ## Keep source binding separate from discovery claims
 
