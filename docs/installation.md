@@ -1,9 +1,51 @@
 # Install and use Game Design
 
-Install the whole Game Design plugin through a native marketplace, or read the
-skills directly from a source directory. Installing the skills does not require
-Python or a game engine. Optional executable examples describe their own
-dependencies.
+Choose one route per project. The skills work together through relative links,
+so keep all seven folders side by side. You only need Python or a game engine
+to run examples that use them.
+
+- **[Project skills](#project-skills)** for a game repository, including one shared by several clients.
+- **[Native plugin](#install-from-github)** for Codex or Claude Code to manage the complete set.
+- **[Source directory](#use-source-files-directly)** for working offline or reading a specific revision.
+
+## Project skills
+
+From the game repository, use Node.js and Git to install the full set with
+[Skills CLI](https://github.com/vercel-labs/skills). Choose your client when
+prompted, or use one of the [client commands](../README.md#install).
+
+```sh
+npx skills add Muratovnik/gamedesign-skills --skill "*"
+npx skills list
+```
+
+For a project with several clients, check the
+[installation directories](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+first. Clients that read the same folder can use one copy.
+
+| Client | Project folder |
+| --- | --- |
+| Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Antigravity, Cline | `.agents/skills/` |
+| Claude Code | `.claude/skills/` |
+| Windsurf | `.windsurf/skills/` |
+
+**Manual installation.** Extract the [source release](https://github.com/Muratovnik/gamedesign-skills/releases/latest)
+and copy the contents of `game-design/skills/` into the appropriate folder
+above. Keep the references and scripts with each skill. For example, in
+Cursor you should see `.agents/skills/gameplay-design/SKILL.md` and
+`.agents/skills/gameplay-design/references/`.
+
+**Check the result.** Compare the seven names with the
+[skill list](../README.md#choose-a-skill) and start a fresh session. In
+[Gemini CLI](https://geminicli.com/docs/cli/skills/), run `/skills reload`
+and `/skills list`. If a skill appears twice, check both the plugin and
+project folders before removing either copy.
+
+**Web previews.** [Gemini Apps](https://support.google.com/gemini/answer/17094296?hl=en)
+and [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+can import an individual skill. The [quick start](../README.md#quick-start)
+uses only `gameplay-design`. An isolated upload loses the links to the
+other six skills. Use a project or plugin for work across skills.
 
 ## Install from GitHub
 
@@ -28,8 +70,8 @@ use the [project configuration](#codex-registered-local-marketplace) below.
 
 ### Claude Code
 
-Run from the game repository to use its `local` settings rather than a
-user-wide scope:
+Run these commands from the game repository. The `local` scope installs the
+plugin for your use in this project.
 
 ```bash
 claude plugin marketplace add Muratovnik/gamedesign-skills --scope local
@@ -233,7 +275,13 @@ name, so it is not evidence that registration works.
 
 ## Update or roll back
 
-For GitHub-backed installations, the clients expose marketplace refresh
+**Project skills.** For a Skills CLI install, use `npx skills list` to check
+the project, then use the [CLI update or remove commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+for the seven Game Design skills. For a manual copy, keep a backup and
+replace just those seven folders together. Other tools may share this
+directory.
+
+**Native plugins.** For GitHub-backed installations, the clients expose marketplace refresh
 commands (`codex plugin marketplace upgrade game-design-source` and
 `claude plugin marketplace update game-design-source`). Claude Code also
 offers `claude plugin update game-design@game-design-source --scope local`.

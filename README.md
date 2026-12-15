@@ -2,105 +2,242 @@
 
 # Game Design
 
-A plugin for Codex and Claude Code with game design skills that work together to turn design questions into rules you can prototype.
+Seven skills for AI agents to turn game design questions into rules you can play through and test.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/Muratovnik/gamedesign-skills/check.yml?branch=main&style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/actions/workflows/check.yml)
 [![Release](https://img.shields.io/github/v/release/Muratovnik/gamedesign-skills?style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/releases/latest)
 
-[Install](#install) · [Try a prompt](#quick-start) · [Browse the skills](#what-you-can-do)
+[Install](#install) · [Try a prompt](#quick-start) · [Choose a skill](#choose-a-skill) · [Examples](docs/examples.md) · [По-русски](docs/quickstart.ru.md)
 
 </div>
 
-## What you can do
+<a id="demonstration"></a>
 
-**The warning flashes, the player dodges, and the attack still lands. Is there enough time to react?** Give [Gameplay design](skills/gameplay-design/SKILL.md)
-the attack and dodge timings. Ask for a revised timeline that shows when the
-player sees the cue, what they can do, and when each response stops working.
+## Which way opens the gate?
 
-Choose the skill for the decision in front of you.
+> Evening ferries sleep.<br>
+> Ash settles on the rope.<br>
+> Salt marks the stones.<br>
+> Tide returns the key.
 
-| Skill | Question to bring |
-| --- | --- |
-| [Gameplay](skills/gameplay-design/SKILL.md) | Where can the player move to escape a sweeping attack? |
-| [Information](skills/game-information-design/SKILL.md) | Which clues should players be able to revisit before choosing a route? |
-| [World and narrative](skills/game-world-narrative-design/SKILL.md) | What happens when the player returns after the town has evacuated? |
-| [Systems](skills/game-systems-design/SKILL.md) | How can players recover after spending their last repair kit? |
-| [Participation](skills/game-participation-design/SKILL.md) | What happens to a co-op objective when a player leaves and returns? |
-| [Content](skills/game-content-design/SKILL.md) | Which encounters should introduce a new enemy, and which should combine it with others? |
-| [Game design](skills/game-design/SKILL.md) | Which rules and clues need to change when this puzzle moves to a smaller screen? |
+<details>
+<summary>Show the answer and see what changes on a phone</summary>
 
-## Demonstration
+The first letters spell **EAST**. Now translate the puzzle into Russian and
+show just one line at a time. The answer, **ВОСТОК**, needs six lines, and
+the player can no longer compare their initials at a glance.
 
-In [East Gate](examples/adaptation/README.md), a translated puzzle shows one
-line at a time. Players can pin the lines, read their first letters together,
-and use the direction they spell to open the gate. The [example guide](docs/examples.md)
-links to this playable adaptation and other studies.
+In [East Gate](examples/adaptation/README.md#run-the-example), players can
+pin lines to a notebook. They still have to spot the pattern and choose a
+direction. A wrong guess lets them reread the verse. The next scene remembers
+which gate they opened.
+
+</details>
+
+Game Design helps an agent work out what a player can see, what they can
+do next and how the game should respond. Use one skill to tune a dodge or
+combine several to adapt a puzzle, balance an economy or build a branching story.
 
 ## Install
 
-Use a CLI with plugin support. If you already have a Game Design registration,
-check its [source and scope](docs/installation.md) before adding another.
+With Node.js and Git, run this in your game project and choose your client.
+Keep all seven skills together so they can refer to each other.
 
-**Codex**
+```sh
+npx skills add Muratovnik/gamedesign-skills --skill "*"
+```
+
+Or choose one of the options below. If you already use the plugin, you can
+[skip to the first prompt](#quick-start).
+
+<details>
+<summary><strong>Codex</strong> · Plugin or project skills</summary>
+
+Add the marketplace in a terminal, then open `/plugins` in Codex and install
+**Game Design** from `game-design-source`.
 
 ```sh
 codex plugin marketplace add Muratovnik/gamedesign-skills
-codex plugin add game-design@game-design-source
-codex plugin list --marketplace game-design-source --json
 ```
 
-**Claude Code** · Run from your game repository to install for your use in
-that project.
+To finish in the terminal instead, run `codex plugin add game-design@game-design-source`.
+
+For just the current project, skip the marketplace and run this instead.
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a codex --skill "*"
+```
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> · Plugin or project skills</summary>
+
+Run these from the game repository to install the plugin for your own use in this project.
 
 ```sh
 claude plugin marketplace add Muratovnik/gamedesign-skills --scope local
 claude plugin install game-design@game-design-source --scope local
-claude plugin details game-design
 ```
 
-Confirm that the installed plugin lists the Game Design skills, then open a
-fresh session. The [installation guide](docs/installation.md) also covers
-updates and removal. The recorded native install checks used a
-[local source directory on Linux](docs/compatibility.md#native-client-qualification).
-For that route, see [local source registration](docs/installation.md#advanced-register-a-local-source-directory).
+To install the skill folders directly in your project, use this command instead.
 
-**Use the files directly** · Clone the repository or download the
-[source release](https://github.com/Muratovnik/gamedesign-skills/releases/tag/v0.3.0).
-Give your agent the source path, the game root if you have one, and the
-applicable [skill file](#what-you-can-do) to read. See
-[direct source use](docs/installation.md#use-source-files-directly) for archive setup.
+```sh
+npx skills add Muratovnik/gamedesign-skills -a claude-code --skill "*"
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini</strong> · Gemini Apps or Gemini CLI</summary>
+
+**Gemini Apps** · To try the [dodge prompt](#quick-start), extract the
+[source ZIP](https://github.com/Muratovnik/gamedesign-skills/releases/latest).
+In [Customize → Skills → Create → Upload](https://support.google.com/gemini/answer/17094296?hl=en),
+select the `skills/gameplay-design` folder with `SKILL.md` at its root.
+Review it and click **Create**. This gives you a single skill for the example.
+
+**Gemini CLI** · Install the full set in the project.
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a gemini-cli --skill "*"
+```
+
+Run `/skills reload`, then `/skills list`. If the project already has all
+seven skills in `.agents/skills/`, you can just reload them.
+
+</details>
+
+<details>
+<summary><strong>Cursor, GitHub Copilot, OpenCode, Antigravity, Cline or Windsurf</strong> · Project skills</summary>
+
+**Cursor**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a cursor --skill "*"
+```
+
+**GitHub Copilot**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a github-copilot --skill "*"
+```
+
+**OpenCode**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a opencode --skill "*"
+```
+
+**Antigravity**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a antigravity --skill "*"
+```
+
+**Cline**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a cline --skill "*"
+```
+
+**Windsurf**
+
+```sh
+npx skills add Muratovnik/gamedesign-skills -a windsurf --skill "*"
+```
+
+Several clients share `.agents/skills/`. Check [where the files go](docs/installation.md#project-skills)
+before installing a second copy.
+
+</details>
+
+<details>
+<summary><strong>Claude on the web</strong> · Try one skill</summary>
+
+Extract the [source ZIP](https://github.com/Muratovnik/gamedesign-skills/releases/latest)
+and zip just the `gameplay-design` folder inside `skills/`, including its
+references. In [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude),
+choose **Plugins → Add → Upload plugin** and upload that ZIP. Use it for
+the [dodge prompt](#quick-start). Tasks that use other skills need the full set.
+
+</details>
+
+<details>
+<summary><strong>Without Node.js</strong> · Download or clone</summary>
+
+Extract the [source ZIP](https://github.com/Muratovnik/gamedesign-skills/releases/latest)
+or clone the repository.
+
+```sh
+git clone https://github.com/Muratovnik/gamedesign-skills.git
+```
+
+Copy the seven folders inside `skills/` to your [client’s skills directory](docs/installation.md#project-skills).
+Alternatively, give an agent with file access the path to the checkout and
+ask it to read `skills/game-design/SKILL.md`. See [using the source directly](docs/installation.md#use-source-files-directly).
+
+</details>
+
+[Check your installation](docs/installation.md) · [Updates and removal](docs/installation.md#update-or-roll-back) · [Compatibility](docs/compatibility.md)
 
 ## Quick start
 
-In a fresh session, send a prompt like this.
+Open a fresh session and paste this. You can try it without a game repository.
 
-> Use Game Design's `gameplay-design` skill. An enemy charges for 0.6 seconds
-> before striking. The warning appears 0.1 seconds before impact, and the
-> player's dodge takes 0.2 seconds to clear the target tile. Revise the
-> warning timing and give me a case to test. Leave the game code as is.
+> Use `gameplay-design`. An enemy charges for 0.6 seconds before striking a
+> tile. The warning appears 0.1 seconds before impact. A dodge takes 0.2
+> seconds to clear the tile. Keep the attack speed. When should the warning
+> appear? Give me one dodge that works and one that fails. Leave the code alone.
 
-One design to prototype would show the warning 0.3 seconds before impact.
-A dodge started 0.15 seconds before impact should still get hit, since the
-player needs 0.2 seconds to clear the tile. The timings give you a concrete
-boundary to test in the game.
+The current warning comes too late even if the player reacts instantly.
+One rule to prototype is to show it **0.3 seconds into the charge**.
 
-## Documentation
+| Dodge starts | Tile clears | At impact (0.60 s) |
+| --- | --- | --- |
+| 0.35 s | 0.55 s | The player escapes. |
+| 0.45 s | 0.65 s | The hit lands. |
 
-[Russian quick start](docs/quickstart.ru.md) · [Package inventory](catalog.json) ·
-[Design decisions](docs/decisions.md) · [Research](docs/late-comparison.md)
+That leaves 0.1 seconds to react. Try it with players to find out whether
+they can spot the cue and respond in time.
+
+<a id="what-you-can-do"></a>
+
+## Choose a skill
+
+Start with [Game design](skills/game-design/SKILL.md) when a change crosses
+several parts of the game. For a specific decision, go straight to the skill
+that handles it.
+
+| Skill | Question to bring | Worked example |
+| --- | --- | --- |
+| [Game design](skills/game-design/SKILL.md) | How can a translated puzzle keep the same trick on a smaller screen? | [East Gate](examples/adaptation/README.md) |
+| [Gameplay](skills/gameplay-design/SKILL.md) | Can players reach safety if the warning is off screen? | [Quay Crossing](examples/design-studies/harbour-of-echoes/quay-crossing.md) |
+| [Information](skills/game-information-design/SKILL.md) | Does a hint teach the player to solve the next puzzle? | [Lens workshop](examples/design-studies/harbour-of-echoes/lens-workshop.md) |
+| [World and narrative](skills/game-world-narrative-design/SKILL.md) | Who could have learned the secret before this scene? | [The third bell](examples/design-studies/harbour-of-echoes/gamebook.md) |
+| [Systems](skills/game-systems-design/SKILL.md) | How can a player recover after losing access to a resource? | [Resource studies](examples/systems-studies/README.md) |
+| [Participation](skills/game-participation-design/SKILL.md) | What happens when one player declines a shared action? | [Shared play](skills/game-participation-design/references/shared-play.md) |
+| [Content](skills/game-content-design/SKILL.md) | Do two encounters still play differently after you strip away the artwork? | [Repertoire](skills/game-content-design/references/repertoire.md) |
+
+<a id="documentation"></a>
+
+## Explore the examples
+
+- [Godot](examples/godot-episode/README.md) · Compare two recovery times to see when a dodge becomes possible.
+- [Ink](examples/ink-episode/README.md) · Follow a branching scene, save a choice and resume the story.
+- [Python](examples/adaptation/README.md#run-the-example) · Pin the six Russian lines, open the gate and follow the saved direction to the ferry.
+
+[All examples](docs/examples.md) · [Research](docs/late-comparison.md) · [Design decisions](docs/decisions.md) · [Skill inventory](catalog.json)
 
 <a id="limits"></a>
 
-For dependency and client support details, see [compatibility](docs/compatibility.md).
-Tasks that also need [Assay](https://github.com/Muratovnik/assay) are covered by
-the [consumer contract](skills/game-design/references/consumer-and-assay-contract.md).
+For tasks that also use [Assay](https://github.com/Muratovnik/assay), see
+[when to bring it in](skills/game-design/references/consumer-and-assay-contract.md).
 
-## Contributing
+<a id="contributing"></a>
+<a id="license"></a>
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source ownership and maintainer checks.
+## Contributing and license
 
-## License
-
-The package is available under the [MIT License](LICENSE). Technical
-plugin-schema material has the additional terms described in [NOTICE.md](NOTICE.md).
+[Contributing guide](CONTRIBUTING.md) · [MIT License](LICENSE) · [Plugin schema notices](NOTICE.md)
