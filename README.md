@@ -2,7 +2,7 @@
 
 # Game Design
 
-Seven skills for AI agents to turn game design questions into rules you can play through and test.
+Skills that help AI agents turn game design questions into rules you can play through and test.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/Muratovnik/gamedesign-skills/check.yml?branch=main&style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/actions/workflows/check.yml)
@@ -42,7 +42,7 @@ combine several to adapt a puzzle, balance an economy or build a branching story
 ## Install
 
 With Node.js and Git, run this in your game project and choose your client.
-Keep all seven skills together so they can refer to each other.
+Install the full set so the links between skills work.
 
 ```sh
 npx skills add Muratovnik/gamedesign-skills --skill "*"
@@ -104,8 +104,8 @@ Review it and click **Create**. This gives you a single skill for the example.
 npx skills add Muratovnik/gamedesign-skills -a gemini-cli --skill "*"
 ```
 
-Run `/skills reload`, then `/skills list`. If the project already has all
-seven skills in `.agents/skills/`, you can just reload them.
+Run `/skills reload`, then `/skills list`. If the project already has the
+full set in `.agents/skills/`, skip the install command and just reload.
 
 </details>
 
@@ -174,7 +174,7 @@ or clone the repository.
 git clone https://github.com/Muratovnik/gamedesign-skills.git
 ```
 
-Copy the seven folders inside `skills/` to your [client’s skills directory](docs/installation.md#project-skills).
+Copy all folders inside `skills/` to your [client’s skills directory](docs/installation.md#project-skills).
 Alternatively, give an agent with file access the path to the checkout and
 ask it to read `skills/game-design/SKILL.md`. See [using the source directly](docs/installation.md#use-source-files-directly).
 

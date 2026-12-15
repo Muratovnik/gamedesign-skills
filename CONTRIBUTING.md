@@ -1,6 +1,6 @@
 # Contributing
 
-This repository owns the seven Game Design methods and their examples. General
+This repository owns the Game Design methods and their examples. General
 research, implementation, testing and audit methods belong to the separately
 maintained [Assay project](https://github.com/Muratovnik/assay). Before changing
 a method, read [AGENTS.md](AGENTS.md), choose its owning skill and inspect the
@@ -51,8 +51,8 @@ separately obtained Godot version; see the
 
 ## Package ownership
 
-`VERSION` and `catalog.json` define release identity and the seven-entry
-inventory. If either changes, regenerate derived client projections with
+`VERSION` identifies the release and [`catalog.json`](catalog.json) lists the skills.
+If either changes, regenerate derived client projections with
 `python tools/render.py` and check them with `python tools/render.py --check`.
 Keep marketplace and plugin files derived from the inventory.
 
@@ -65,7 +65,7 @@ Supply a clean checkout of the exact reviewed commit and a path under
 Verify that the binder reads the affected methods and references from the real
 source revision.
 
-Keep maintenance tools and tests outside the seven runtime skill directories.
+Keep maintenance tools and tests outside the runtime skill directories.
 No installer, automatic download, network callback or global hook runs when a
 skill is read. Preserve unrelated work. Client installation and publication are
 separate owner actions; a source edit does not authorize either.

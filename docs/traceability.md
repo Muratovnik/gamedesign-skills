@@ -3,9 +3,9 @@
 **Status: current.**
 
 Use this reference to move from a design question to its method and a concrete
-example. The seven complete directories under `skills/` are the supported
-Game Design bundle. `catalog.json` assigns each a canonical owner; shared
-relations belong to the `game-design` entry and domain-specific detail belongs
+example. The Game Design bundle contains the skill directories listed in
+[`catalog.json`](../catalog.json). Shared relations belong to the
+`game-design` entry and domain-specific detail belongs
 to the relevant sibling.
 
 | Design question | Canonical method | Example or implementation pointer |

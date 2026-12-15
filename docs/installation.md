@@ -1,7 +1,7 @@
 # Install and use Game Design
 
 Choose one route per project. The skills work together through relative links,
-so keep all seven folders side by side. You only need Python or a game engine
+so keep all skill folders side by side. You only need Python or a game engine
 to run examples that use them.
 
 - **[Project skills](#project-skills)** for a game repository, including one shared by several clients.
@@ -35,9 +35,10 @@ above. Keep the references and scripts with each skill. For example, in
 Cursor you should see `.agents/skills/gameplay-design/SKILL.md` and
 `.agents/skills/gameplay-design/references/`.
 
-**Check the result.** Compare the seven names with the
-[skill list](../README.md#choose-a-skill) and start a fresh session. In
-[Gemini CLI](https://geminicli.com/docs/cli/skills/), run `/skills reload`
+**Check the result.** Match the installed Game Design skills against the
+`name` fields in the [catalog](../catalog.json) for the version you installed.
+Start a fresh session. In [Gemini CLI](https://geminicli.com/docs/cli/skills/),
+run `/skills reload`
 and `/skills list`. If a skill appears twice, check both the plugin and
 project folders before removing either copy.
 
@@ -45,7 +46,7 @@ project folders before removing either copy.
 and [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 can import an individual skill. The [quick start](../README.md#quick-start)
 uses only `gameplay-design`. An isolated upload loses the links to the
-other six skills. Use a project or plugin for work across skills.
+other skills. Use a project or plugin for work across skills.
 
 ## Install from GitHub
 
@@ -159,8 +160,8 @@ is local. Keep using a separate explicit source while such a conflict is open.
 These procedures use the Codex CLI **0.159.2** interface and the documented
 Claude Code **v2.1.289** interface. The latter supports
 [validating a root containing both manifests](https://code.claude.com/docs/en/plugins/cli-reference#validate-a-directory).
-Recorded fresh Ubuntu/Linux checks exercised install, exact seven-skill
-inventory, disable/re-enable, source replacement, rollback, removal, preservation
+Recorded fresh Ubuntu/Linux checks exercised install, exact skill inventory,
+disable/re-enable, source replacement, rollback, removal, preservation
 of an unrelated registration, execution of the installed observation resource,
 and reopening of its report.
 The [compatibility record](compatibility.md#native-client-qualification) names
@@ -236,9 +237,10 @@ claude plugin list
 claude plugin details game-design
 ```
 
-Expect the intended identity, local scope and seven skills in the component
-inventory. A successful validator checks structure; the final inventory and
-fresh-session checks establish later boundaries. The package uses a
+Check the plugin identity and local scope. The component inventory should
+match the [catalog](../catalog.json) for the installed version.
+The validator checks the package structure. Start a fresh session to check
+which skills the client makes available. The package uses a
 [relative source in a local marketplace](https://code.claude.com/docs/en/plugin-marketplaces#write-relative-paths-from-the-marketplace-root).
 
 In this build native listing may expose `readFromFolder` for the effective
@@ -277,9 +279,8 @@ name, so it is not evidence that registration works.
 
 **Project skills.** For a Skills CLI install, use `npx skills list` to check
 the project, then use the [CLI update or remove commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
-for the seven Game Design skills. For a manual copy, keep a backup and
-replace just those seven folders together. Other tools may share this
-directory.
+for all Game Design skills. For a manual copy, back up the Game Design
+folders and replace them together. Leave any unrelated skills in place.
 
 **Native plugins.** For GitHub-backed installations, the clients expose marketplace refresh
 commands (`codex plugin marketplace upgrade game-design-source` and

@@ -6,9 +6,9 @@ This page explains the package choices a maintainer may need to revisit. Each
 decision gives the reason for the current choice and the kind of evidence that
 would justify changing it.
 
-## Seven direct entries, distributed as one bundle
+## One bundle with a separate entry point for each skill
 
-The seven entries give narrow tasks a direct starting point while preserving
+Individual skills give narrow tasks a direct starting point while preserving
 cross-domain context in sibling references. The package distributes them as one
 complete bundle so a moved skill can still resolve its local references.
 `catalog.json` is the inventory. The number and boundaries are organizational
@@ -37,9 +37,9 @@ only with evidence from the relevant consumer lifecycle.
 
 ## Derive projections from the catalog
 
-Client-facing source projections are generated from the same seven-entry
-inventory. This avoids maintaining conflicting hand-written bundle lists. The
-local checks validate projection structure and links; they do not establish
+Client-facing source projections are generated from the same
+[catalog](../catalog.json) so clients share one skill list. Local checks
+validate projection structure and links. They do not establish
 client listing, selection, sibling resolution or lifecycle. Reconsider the
 projection contract when a supported consumer's actual behavior requires a
 different representation.

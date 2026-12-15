@@ -1,6 +1,6 @@
 # Compatibility and claim boundaries
 
-The supported Game Design unit is the complete seven-skill source bundle. A
+Game Design supports the complete set of skills in the [catalog](../catalog.json). A
 package version does not qualify every client, engine or game. For a reproducible
 operation, record the package and relevant dependency versions, the client/build
 and access route, interpreter or engine, artifact schema, and game revision.
@@ -15,7 +15,7 @@ and access route, interpreter or engine, artifact schema, and game revision.
 | Plugin manifests and marketplaces | Generated for the complete bundle; static gates check the selected local source, identity and required metadata |
 | Codex native route | CLI 0.159.2, fresh Linux user; recorded local-source manager lifecycle, exact inventory and installed-resource action |
 | Claude Code native route | 2.1.289, fresh Linux user and local scope; recorded manager/effective-source action; disabled model-session exclusion unestablished |
-| [Project skills](installation.md#project-skills) | On Windows, Skills CLI 1.7.0 installed all seven skills from GitHub with `--copy`. All 60 files matched the repository in `.agents/skills/`, `.claude/skills/` and `.windsurf/skills/`. This checks file delivery only. |
+| [Project skills](installation.md#project-skills) | On Windows, Skills CLI 1.7.0 installed the full bundle from [the tested revision](https://github.com/Muratovnik/gamedesign-skills/tree/1078d3eda347c7b31aea846323d2445d85e01e87/skills) with `--copy`. All 60 files matched the repository in `.agents/skills/`, `.claude/skills/` and `.windsurf/skills/`. This checks file delivery only. |
 | GitHub marketplace installation | Official client source type; the package's recorded native lifecycle has not exercised this installation route |
 | Zero-sum operation | SciPy 1.17.0; finite two-player zero-sum binary64 utility, independent best-response bounds; [contract](../skills/game-systems-design/references/zero-sum-analysis.md) |
 | Ink | inkjs 2.4.0, compiled format 21; selected UTF-8 source/action/state contract; [boundary](../skills/game-world-narrative-design/references/ink-artifacts.md) |
