@@ -2,142 +2,104 @@
 
 # Game Design
 
-Game design skills for AI agents working on playable games.
+Give Codex or Claude Code a game design question and get rules you can prototype.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/Muratovnik/gamedesign-skills/check.yml?branch=main&style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/actions/workflows/check.yml)
 [![Release](https://img.shields.io/github/v/release/Muratovnik/gamedesign-skills?style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/releases/latest)
 
-</div>
+[Install](#install) · [Try a prompt](#quick-start) · [Browse the skills](#what-you-can-do)
 
-Game Design is a skills plugin for Codex and Claude Code. It helps you design
-or revise game actions, puzzles, worlds, economies and content in a new or
-existing game. Work on one concrete rule or combine methods for a change
-across systems. A large game design document, score, victory condition or
-simulation is not required.
+</div>
 
 ## What you can do
 
-- Design actions, combat timing, actor behavior and encounters with
-  [gameplay design](skills/gameplay-design/SKILL.md).
-- Build puzzles, clues, learning sequences and player assistance with
-  [information design](skills/game-information-design/SKILL.md).
-- Connect places, inhabitants, quests and conditional scenes with
-  [world and narrative design](skills/game-world-narrative-design/SKILL.md).
-- Work out economies, progression, loss, recovery and persistent state
-  together with [systems design](skills/game-systems-design/SKILL.md).
-- Design shared play, access, leaving and returning with
-  [participation design](skills/game-participation-design/SKILL.md).
-- Create and select encounters, items and other related game content with
-  [content design](skills/game-content-design/SKILL.md).
-- Reconcile cross-system decisions or adapt an existing game with
-  [game design](skills/game-design/SKILL.md).
+**Can the player dodge an attack if the warning appears after their dodge input
+would need to start?** Give [Gameplay design](skills/gameplay-design/SKILL.md)
+the attack and dodge timings. Ask for a revised timeline that shows when the
+player sees the cue, what they can do, and when each response stops working.
 
-The supported package is the complete collection listed in
-[`catalog.json`](catalog.json). Choose a specialist directly for a focused task;
-the general `game-design` method is not a mandatory router. Skills link to
-related references when a decision crosses their boundary.
+Choose the skill for the decision in front of you.
+
+| Skill | Question to bring |
+| --- | --- |
+| [Gameplay](skills/gameplay-design/SKILL.md) | How much time does the player have to dodge this attack? |
+| [Information](skills/game-information-design/SKILL.md) | Which clues should players be able to revisit before choosing a route? |
+| [World and narrative](skills/game-world-narrative-design/SKILL.md) | What happens when the player returns after the town has evacuated? |
+| [Systems](skills/game-systems-design/SKILL.md) | How can players recover after spending their last repair kit? |
+| [Participation](skills/game-participation-design/SKILL.md) | What happens to a co-op objective when a player leaves and returns? |
+| [Content](skills/game-content-design/SKILL.md) | Which encounters should introduce a new enemy, and which should combine it with others? |
+| [Game design](skills/game-design/SKILL.md) | Which rules and clues need to change when this puzzle moves to a smaller screen? |
 
 ## Demonstration
 
-[East Gate](examples/adaptation/README.md) is a small playable puzzle about
-adapting a clue to a different language and display. Its Russian version presents
-one line at a time, lets the player pin lines, and accepts the direction encoded
-by their first letters. A correct choice opens a gate and supplies the next scene;
-a wrong direction remains a valid retry. The example consumer checks the content
-and action relationships, not language quality or human experience.
-
-For tasks that need executable artifact evidence, use the optional
-[strategy matrix](examples/strategy-matrix/README.md),
-[Ink episode](examples/ink-episode/README.md), or
-[glTF/GLB inspection](examples/gltf-artifacts/README.md). Their dependencies
-are prepared in task-owned directories; paper and prose work installs none.
+In [East Gate](examples/adaptation/README.md), a translated puzzle shows one
+line at a time. Players can pin the lines, read their first letters together,
+and use the direction they spell to open the gate. The [example guide](docs/examples.md)
+links to this playable adaptation and other studies.
 
 ## Install
 
-Use a plugin-capable Codex or Claude Code CLI. The commands below fetch the
-public GitHub repository through each client's native plugin manager; they can
-be entered in Bash or Windows PowerShell. Check the source and scope of any
-existing `game-design-source` registration before adding another one.
+Use a CLI with plugin support. If you already have a Game Design registration,
+check its [source and scope](docs/installation.md) before adding another.
 
 **Codex**
 
-```bash
+```sh
 codex plugin marketplace add Muratovnik/gamedesign-skills
 codex plugin add game-design@game-design-source
 codex plugin list --marketplace game-design-source --json
 ```
 
-**Claude Code** — run from your game repository so `--scope local` applies to
+**Claude Code** · Run from your game repository to install for your use in
 that project.
 
-```bash
+```sh
 claude plugin marketplace add Muratovnik/gamedesign-skills --scope local
 claude plugin install game-design@game-design-source --scope local
 claude plugin details game-design
 ```
 
-Verify that the installed component inventory shows the Game Design skills,
-then start a new session. The GitHub-source syntax is documented
-by both clients, but this project's recorded native installation checks use a
-**local source directory**, not the GitHub route. See
-[installation and scope](docs/installation.md) and
-[compatibility evidence](docs/compatibility.md#native-client-qualification).
+Confirm that the installed plugin lists the Game Design skills, then open a
+fresh session. The [installation guide](docs/installation.md) also covers
+updates and removal. The recorded native install checks used a
+[local source directory on Linux](docs/compatibility.md#native-client-qualification).
+For that route, see [local source registration](docs/installation.md#advanced-register-a-local-source-directory).
 
-For use without plugin registration, download the
-[v0.3.0 source release](https://github.com/Muratovnik/gamedesign-skills/releases/tag/v0.3.0)
-or clone the repository, then give your agent the authorized source directory,
-game root and the applicable `skills/<name>/SKILL.md`. Reading methods this way
-needs neither Python nor a plugin manager. General research and engineering
-methods are maintained separately in
-[Assay](https://github.com/Muratovnik/assay); Game Design does not install
-Assay. Its exact pinned revision and conditional requirements are in the
-[consumer contract](skills/game-design/references/consumer-and-assay-contract.md).
+**Use the files directly** · Clone the repository or download the
+[source release](https://github.com/Muratovnik/gamedesign-skills/releases/tag/v0.3.0).
+Give your agent the source path, the game root if you have one, and the
+applicable [skill file](#what-you-can-do) to read. See
+[direct source use](docs/installation.md#use-source-files-directly) for archive setup.
 
 ## Quick start
 
-After installing the plugin, start a fresh session. To try one method without
-preparing a game repository, send the following prompt:
+In a fresh session, send a prompt like this.
 
-> Use Game Design's `gameplay-design` skill. In a top-down game an enemy
-> charges for 0.6 seconds and strikes one tile. The warning appears only
-> 0.1 seconds before impact. Revise the warning and player-response rules.
-> Give exact timings, the available player responses, and a failure case to
-> check. Do not change code.
+> Use Game Design's `gameplay-design` skill. An enemy charges for 0.6 seconds
+> before striking. The warning appears 0.1 seconds before impact, and the
+> player's dodge takes 0.2 seconds to clear the target tile. Revise the
+> warning timing and give me a case to test. Leave the game code as is.
 
-The result should describe a concrete action sequence with a plausible
-failure case, rather than just naming design principles. This is an example
-request, not a tested model run or player playtest.
-
-For an existing game, supply its current rules or files, the desired change
-and the actions the agent may take. Name the skill explicitly; installation
-does not guarantee automatic selection. See the
-[Russian quick start](docs/quickstart.ru.md).
+One design to prototype would show the warning 0.3 seconds before impact.
+A dodge started 0.15 seconds before impact should still get hit, since the
+player needs 0.2 seconds to clear the tile. The timings give you a concrete
+boundary to test in the game.
 
 ## Documentation
 
-- [Installation](docs/installation.md) covers GitHub installation, direct
-  source use, scopes, updates and removal.
-- [Compatibility](docs/compatibility.md) records the current dependency and
-  client-qualification boundaries.
-- [Example guide](docs/examples.md) maps methods to playable studies and tools.
-- [Russian quick start](docs/quickstart.ru.md) provides the first-use route in
-  Russian.
-- [Design decisions](docs/decisions.md) and [research limits](docs/late-comparison.md)
-  explain the package's design basis.
+[Russian quick start](docs/quickstart.ru.md) · [Package inventory](catalog.json) ·
+[Design decisions](docs/decisions.md) · [Research](docs/late-comparison.md)
 
-## Limits
+<a id="limits"></a>
 
-The examples are synthetic. Deterministic and headless checks establish only
-their inspected properties, not player perception, arbitrary-engine
-compatibility or general model quality. Installed-resource loading and
-automatic model selection are separate claims; their recorded evidence and
-limits are in [compatibility](docs/compatibility.md).
+For dependency and client support details, see [compatibility](docs/compatibility.md).
+Tasks that also need [Assay](https://github.com/Muratovnik/assay) are covered by
+the [consumer contract](skills/game-design/references/consumer-and-assay-contract.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source ownership and maintainer
-checks.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source ownership and maintainer checks.
 
 ## License
 
