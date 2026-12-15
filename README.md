@@ -2,7 +2,7 @@
 
 # Game Design
 
-Give Codex or Claude Code a game design question and get rules you can prototype.
+A plugin for Codex and Claude Code with game design skills that work together to turn design questions into rules you can prototype.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/Muratovnik/gamedesign-skills/check.yml?branch=main&style=flat-square)](https://github.com/Muratovnik/gamedesign-skills/actions/workflows/check.yml)
@@ -14,8 +14,7 @@ Give Codex or Claude Code a game design question and get rules you can prototype
 
 ## What you can do
 
-**Can the player dodge an attack if the warning appears after their dodge input
-would need to start?** Give [Gameplay design](skills/gameplay-design/SKILL.md)
+**The warning flashes, the player dodges, and the attack still lands. Is there enough time to react?** Give [Gameplay design](skills/gameplay-design/SKILL.md)
 the attack and dodge timings. Ask for a revised timeline that shows when the
 player sees the cue, what they can do, and when each response stops working.
 
@@ -23,7 +22,7 @@ Choose the skill for the decision in front of you.
 
 | Skill | Question to bring |
 | --- | --- |
-| [Gameplay](skills/gameplay-design/SKILL.md) | How much time does the player have to dodge this attack? |
+| [Gameplay](skills/gameplay-design/SKILL.md) | Where can the player move to escape a sweeping attack? |
 | [Information](skills/game-information-design/SKILL.md) | Which clues should players be able to revisit before choosing a route? |
 | [World and narrative](skills/game-world-narrative-design/SKILL.md) | What happens when the player returns after the town has evacuated? |
 | [Systems](skills/game-systems-design/SKILL.md) | How can players recover after spending their last repair kit? |
