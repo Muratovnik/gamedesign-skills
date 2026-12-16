@@ -110,12 +110,12 @@ defect under either version.
 ## Follow the consequences
 
 [Space and situations](space-and-situations.md) owns the usable place and combined
-demands. [Inference](../../game-information-design/references/inference.md) owns
-what the participant may conclude from testimony. [World relations](../../game-world-narrative-design/references/world-relations.md)
+demands. [Inference](game-information-design/references/inference.md) owns
+what the participant may conclude from testimony. [World relations](game-world-narrative-design/references/world-relations.md)
 owns the institution or ecology making the role meaningful, and
-[conditional story](../../game-world-narrative-design/references/conditional-story.md)
+[conditional story](game-world-narrative-design/references/conditional-story.md)
 owns which scenes become available after new knowledge or action. Actor records
-crossing a campaign or save boundary use [game state transfer](../../game-systems-design/references/game-state-transfer.md).
+crossing a campaign or save boundary use [game state transfer](game-systems-design/references/game-state-transfer.md).
 
 ## Basis and transfer boundary
 

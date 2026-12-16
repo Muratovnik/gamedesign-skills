@@ -12,7 +12,7 @@ participant will encounter or what choices will differ.
 
 ## Build the encountered set
 
-Use the established [consumer and Assay binding](../game-design/references/consumer-and-assay-contract.md).
+Use the established [consumer and Assay binding](references/game-design/references/consumer-and-assay-contract.md).
 For a direct invocation, establish it before a dependent operation. Obtain the
 relevant catalog or generator, current rule/build, target states and selection
 or presentation mechanism. Work with the native materials when available.
@@ -49,18 +49,18 @@ evidence from an inspected result.
 
 ## Keep instance rules with their subject owner
 
-Read [actions and time](../gameplay-design/references/actions-and-time.md) or
-[space and situations](../gameplay-design/references/space-and-situations.md)
+Read [actions and time](references/gameplay-design/references/actions-and-time.md) or
+[space and situations](references/gameplay-design/references/space-and-situations.md)
 when those properties define the content difference. Read
-[actor knowledge](../gameplay-design/references/entities.md) before generating
-what a character may say. Read [inference](../game-information-design/references/inference.md)
-for an actual deductive task, and [conditional story](../game-world-narrative-design/references/conditional-story.md)
+[actor knowledge](references/gameplay-design/references/entities.md) before generating
+what a character may say. Read [inference](references/game-information-design/references/inference.md)
+for an actual deductive task, and [conditional story](references/game-world-narrative-design/references/conditional-story.md)
 for scene conditions, canon and one-time consequences.
 
-Use [systems](../game-systems-design/SKILL.md) for an item's resource or unlock
-effect, [participation](../game-participation-design/SKILL.md) for a role or
+Use [systems](references/game-systems-design/method.md) for an item's resource or unlock
+effect, [participation](references/game-participation-design/method.md) for a role or
 access dependency, and the shared
-[environment contracts](../game-design/references/environment-contracts.md)
+[environment contracts](references/game-design/references/environment-contracts.md)
 for native import, generator execution and telemetry. This skill owns the
 properties of the set and its path to play; it does not duplicate the rules
 that make each member work.

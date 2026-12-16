@@ -35,7 +35,7 @@ deliberately delegated decisions can be the agreed form of play.
 For each affected action write: who knows enough to propose it, who decides,
 who may refuse, who executes, who bears its cost and who recognizes the outcome.
 Follow actor knowledge through the canonical
-[entities procedure](../../gameplay-design/references/entities.md). Keep role
+[entities procedure](gameplay-design/references/entities.md). Keep role
 cards and observer outputs separate from facilitator truth during a replay.
 
 ## Worked episode: two routes and a refused expense
@@ -97,9 +97,9 @@ purchase needs new authority.
 
 For a deal, specify item or service, custody, fee, deadline, execution and
 cancellation. Follow its actual access chain through
-[resources and development](../../game-systems-design/references/resources-and-development.md#follow-storage-and-intermediation).
+[resources and development](game-systems-design/references/resources-and-development.md#follow-storage-and-intermediation).
 For removal, succession or persisted obligations use
-[game state transfer](../../game-systems-design/references/game-state-transfer.md).
+[game state transfer](game-systems-design/references/game-state-transfer.md).
 Do not silently convert social disagreement into an invented unanimous vote.
 
 ## Construct a feasible composition policy
@@ -167,7 +167,7 @@ Keep disagreement visible when people reasonably prefer different outcomes.
 For queue evidence retain unmatched departures, incomplete waits, cohort,
 build and role assignment as well as successful matches. A nominally shared
 win rate does not establish fair access to a desired role. Use the shared
-[environment contracts](../../game-design/references/environment-contracts.md)
+[environment contracts](game-design/references/environment-contracts.md)
 for role-specific observations and data operations.
 
 ## Source anchors

@@ -12,7 +12,7 @@ path. The designed procedure must reach a next meaningful action.
 
 ## Start with a participant and a decision
 
-Use the established [consumer and Assay binding](../game-design/references/consumer-and-assay-contract.md).
+Use the established [consumer and Assay binding](references/game-design/references/consumer-and-assay-contract.md).
 For a direct invocation, establish it before a dependent operation. Obtain the
 relevant rules, current roster, devices or material, rights and observations.
 Do not infer a person's requirements from a broad audience label alone.
@@ -54,16 +54,16 @@ situations, not a claim that a group of people already accepted their rules.
 
 ## Keep shared rules with their owner
 
-Use [actor knowledge](../gameplay-design/references/entities.md) for observation
-and private facts. Use [learning and help](../game-information-design/references/learning-and-help.md)
+Use [actor knowledge](references/gameplay-design/references/entities.md) for observation
+and private facts. Use [learning and help](references/game-information-design/references/learning-and-help.md)
 for inference, memory or learning work delegated to an aid. This skill owns
 who participates and how a channel or helper affects their decision.
 
-Use [game state transfer](../game-systems-design/references/game-state-transfer.md)
+Use [game state transfer](references/game-systems-design/references/game-state-transfer.md)
 for preserving or changing owners, rights, knowledge and history at a boundary.
-Use [conditional story](../game-world-narrative-design/references/conditional-story.md)
+Use [conditional story](references/game-world-narrative-design/references/conditional-story.md)
 when omission or cancellation changes narrative canon and future conditions.
-Use the shared [environment contracts](../game-design/references/environment-contracts.md)
+Use the shared [environment contracts](references/game-design/references/environment-contracts.md)
 to choose an operation that can actually observe a physical, runtime or human
 claim. A role simulation can expose an impossible rule; it does not establish
 consent, comfort, trust or the absence of social pressure.

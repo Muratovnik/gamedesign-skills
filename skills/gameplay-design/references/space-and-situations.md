@@ -60,7 +60,7 @@ Construct how the situation begins, develops and ends. Specify what may appear
 while earlier effects remain, what opens a recovery interval, how the participant
 can leave and what persists on repeat. If selection varies, define the preserved
 intent and constraints for the actual selector in
-[repertoire](../../game-content-design/references/repertoire.md). A phase called
+[repertoire](game-content-design/references/repertoire.md). A phase called
 “rest” can still contain active hazards; decide which of those are allowed.
 
 ### Worked encounter: the crane and the deck wash
@@ -102,7 +102,7 @@ placement, composition, prior warning or available response. If the chosen role
 cannot execute, fix its eligibility or the place. If a changed movement ability
 alters clearance, revisit affected places rather than proving only one convenient
 test room. Preserve the current scenario/version binding through the shared
-[relations and context](../../game-design/references/relations-and-context.md).
+[relations and context](game-design/references/relations-and-context.md).
 
 ## Basis and transfer boundary
 

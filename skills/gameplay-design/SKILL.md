@@ -55,20 +55,20 @@ local change does not require designing the whole game.
 | Traversal, cover, placement or combined threats | [Space and situations](references/space-and-situations.md) | Scaled placement and an encounter sequence |
 
 For a change crossing owners, use the shared
-[relations and context](../game-design/references/relations-and-context.md).
-The [consumer and Assay contract](../game-design/references/consumer-and-assay-contract.md)
+[relations and context](references/game-design/references/relations-and-context.md).
+The [consumer and Assay contract](references/game-design/references/consumer-and-assay-contract.md)
 owns access to the actual project and general methods; the
-[environment contracts](../game-design/references/environment-contracts.md)
+[environment contracts](references/game-design/references/environment-contracts.md)
 own what an operation can establish. Optional peer metadata does not load them.
 
 ## Connect to the other game decisions
 
 This skill owns actor knowledge, including the distinction between world fact,
-belief and expressed position. [Inference](../game-information-design/references/inference.md)
+belief and expressed position. [Inference](references/game-information-design/references/inference.md)
 owns the participant's available grounds and expression of a conclusion.
-[World relations](../game-world-narrative-design/references/world-relations.md)
-own the social or material relationship being expressed; [conditional story](../game-world-narrative-design/references/conditional-story.md)
-owns scene availability and dramatic consequences. Use [resources and development](../game-systems-design/references/resources-and-development.md)
-when an action changes future access, and [access and return](../game-participation-design/references/access-and-return.md)
+[World relations](references/game-world-narrative-design/references/world-relations.md)
+own the social or material relationship being expressed; [conditional story](references/game-world-narrative-design/references/conditional-story.md)
+owns scene availability and dramatic consequences. Use [resources and development](references/game-systems-design/references/resources-and-development.md)
+when an action changes future access, and [access and return](references/game-participation-design/references/access-and-return.md)
 when who can perceive or execute it changes. A generated encounter also needs
-the selection policy in [repertoire](../game-content-design/references/repertoire.md).
+the selection policy in [repertoire](references/game-content-design/references/repertoire.md).

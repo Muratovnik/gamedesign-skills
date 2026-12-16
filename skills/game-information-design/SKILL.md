@@ -49,21 +49,21 @@ help content. The designer's correct solution alone is insufficient material.
 | Introduction, new tool, return to a skill or external learning objective | [Learning and help](references/learning-and-help.md#construct-learning-and-application) | First application, new application and feedback |
 | Hint, notebook, journal, highlighted relation or assistance | [Work delegated to help](references/learning-and-help.md#choose-what-help-does) | Actual help with an explicit remaining decision |
 
-The [shared context](../game-design/references/relations-and-context.md) keeps
+The [shared context](references/game-design/references/relations-and-context.md) keeps
 crossing changes attached to the same game and episode. For work with project
-data or tools, use the [consumer and Assay contract](../game-design/references/consumer-and-assay-contract.md)
-and [environment contracts](../game-design/references/environment-contracts.md).
+data or tools, use the [consumer and Assay contract](references/game-design/references/consumer-and-assay-contract.md)
+and [environment contracts](references/game-design/references/environment-contracts.md).
 They retain general research and verification ownership.
 
 ## Follow information across owners
 
-[Entities](../gameplay-design/references/entities.md#actor-knowledge) is the
+[Entities](references/gameplay-design/references/entities.md#actor-knowledge) is the
 canonical method for what a character may know, believe or say. A clue voiced
 by an NPC must satisfy it; its truth is not permission for the NPC to know it.
-[World relations](../game-world-narrative-design/references/world-relations.md)
-supplies what produced the evidence. [Conditional story](../game-world-narrative-design/references/conditional-story.md)
-supplies scene conditions and effects after an answer. Use [repertoire](../game-content-design/references/repertoire.md)
-for jointly generated facts and evidence, [adaptation](../game-design/references/adaptation.md)
-for a changed language or carrier, and [access and return](../game-participation-design/references/access-and-return.md)
+[World relations](references/game-world-narrative-design/references/world-relations.md)
+supplies what produced the evidence. [Conditional story](references/game-world-narrative-design/references/conditional-story.md)
+supplies scene conditions and effects after an answer. Use [repertoire](references/game-content-design/references/repertoire.md)
+for jointly generated facts and evidence, [adaptation](references/game-design/references/adaptation.md)
+for a changed language or carrier, and [access and return](references/game-participation-design/references/access-and-return.md)
 for participation channels. An enduring assistant can be part of the intended
 play; independence is defined relative to that agreed channel.

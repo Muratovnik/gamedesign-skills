@@ -97,7 +97,7 @@ replaced; that count-in does not advance the world. The remaining phase then
 continues. This is a specified return, not a general requirement for count-ins.
 If pause, device latency or synchronization is material, align captured input
 and actual output clocks through the consumer's
-[environment contract](../../game-design/references/environment-contracts.md).
+[environment contract](game-design/references/environment-contracts.md).
 These local rules do not supply a network rollback policy.
 
 ## Free audiovisual form

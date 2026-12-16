@@ -93,7 +93,7 @@ consumer. Public examples are synthetic and do not supply a real game's current
 state. Pass the actual artifact and its changed basis to another method, not a
 summary that silently preserves an obsolete price, clue or owner.
 
-Game state transfer is owned by [systems](../../game-systems-design/references/game-state-transfer.md).
+Game state transfer is owned by [systems](game-systems-design/references/game-state-transfer.md).
 The agent's unfinished work uses Assay's continuation procedure. These are different
 states with different consumers.
 

@@ -108,8 +108,8 @@ Give the participant control of optional help when that is the intended access
 policy; a requested permanent readout need not be withdrawn. Do not reveal an
 unencountered clue, hidden role or another participant's private record through
 an alternative channel unless that information change is deliberate. Joint and
-physical access are owned by [access and return](../../game-participation-design/references/access-and-return.md),
-and language changes by [adaptation](../../game-design/references/adaptation.md).
+physical access are owned by [access and return](game-participation-design/references/access-and-return.md),
+and language changes by [adaptation](game-design/references/adaptation.md).
 
 **Counterexample and alternative.** A “small nudge” that highlights the only
 incriminating comparison can perform the whole deduction. Calling it subtle

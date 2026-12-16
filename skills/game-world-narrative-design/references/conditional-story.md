@@ -36,7 +36,7 @@ the tide, so the deadline does not make the whole story inaccessible.
 | `record_mode` | `unset`, `named`, `anonymous` or `unfiled`; carries the chosen public record into later material |
 | `claim` | The submitted operator, if named; may be disputed rather than true |
 | `reveal_delivered` | The participant actually received the scene's critical line; entering the scene does not set it |
-| Actor records | [Entities](../../gameplay-design/references/entities.md#actor-knowledge) owns what each speaker knows and from which channel |
+| Actor records | [Entities](gameplay-design/references/entities.md#actor-knowledge) owns what each speaker knows and from which channel |
 
 The petition is eligible when `docket_returned` and not `petition_closed`, while
 at Quay. Returning the docket early is valid; the condition must not require
@@ -81,7 +81,7 @@ Each choice sets `petition_closed=true`. The first two produce one filing
 receipt; refusal produces none. Subsequent visits permit discussion of the
 record, not another receipt. A wrong named operator remains a disputed accusation
 and does not silently rewrite world history. The claim-confirmation policy is
-owned by [inference](../../game-information-design/references/inference.md).
+owned by [inference](game-information-design/references/inference.md).
 
 ### Carry the consequence through the merge
 
@@ -124,12 +124,12 @@ their effects and the participant's later access are specified. NPC refusal,
 linear structure and shared endings remain available dramatic choices.
 
 Save, rollback or campaign changes use the canonical
-[game state transfer](../../game-systems-design/references/game-state-transfer.md)
+[game state transfer](game-systems-design/references/game-state-transfer.md)
 policy; inspect the resulting combination here for its story consequence.
 For pause, skip or cancellation involving real participants, coordinate with
-[access and return](../../game-participation-design/references/access-and-return.md).
+[access and return](game-participation-design/references/access-and-return.md).
 For presentation whose effect depends on sound or duration, use the relevant
-[actions and time](../../gameplay-design/references/actions-and-time.md) branch.
+[actions and time](gameplay-design/references/actions-and-time.md) branch.
 
 ## Basis and transfer boundary
 

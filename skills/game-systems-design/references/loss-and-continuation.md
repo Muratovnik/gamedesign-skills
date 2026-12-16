@@ -116,7 +116,7 @@ that loss was meant to create.
 
 For repeated losses use the reserve, recovery rate and cost of another attempt.
 For social return use
-[access and return](../../game-participation-design/references/access-and-return.md).
+[access and return](game-participation-design/references/access-and-return.md).
 For persistent effects of retirement, reset or roster change use
 [game state transfer](game-state-transfer.md). Preserve the difference between
 group state, an actor's knowledge and a person's willingness to resume.

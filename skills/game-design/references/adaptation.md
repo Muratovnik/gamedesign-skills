@@ -17,9 +17,9 @@ workspace, an external note and replacement of the puzzle itself can all be
 valid. State the price paid in the valued relation. A newly helpful journal can
 preserve comparison or take over deduction; those are different adaptations.
 
-For altered clue reasoning read [inference](../../game-information-design/references/inference.md);
-for cognitive help read [learning and help](../../game-information-design/references/learning-and-help.md);
-for access read [participation](../../game-participation-design/references/access-and-return.md).
+For altered clue reasoning read [inference](game-information-design/references/inference.md);
+for cognitive help read [learning and help](game-information-design/references/learning-and-help.md);
+for access read [participation](game-participation-design/references/access-and-return.md).
 Use the state-transfer owner when IDs/conditions/saves change.
 
 ## Worked target: the East Gate verse

@@ -94,7 +94,7 @@ does not meet that promise. Change the entitlement or the authorized promise.
 A nearby legitimate design makes the archive key crew-owned and transferable
 with the elected office. Another gives each participant a permanent personal
 copy. They have different departure and succession consequences even at the
-same price. Use [game state transfer](../../game-systems-design/references/game-state-transfer.md)
+same price. Use [game state transfer](game-systems-design/references/game-state-transfer.md)
 for such changes; do not migrate the example's personal pass into a group
 asset without an accepted policy.
 
@@ -146,7 +146,7 @@ misses or leaves. Preserving a missed opportunity's consequence may be an
 intentional design; erasing every consequence is not required.
 
 For acceleration, replay a concrete unpaid acquisition and application path
-using [resources and development](../../game-systems-design/references/resources-and-development.md).
+using [resources and development](game-systems-design/references/resources-and-development.md).
 If it depends on a random drop, an average wait does not show readiness for
 a fixed group date. If it is possible only through another payer's work,
 name that dependency when stating the free path.

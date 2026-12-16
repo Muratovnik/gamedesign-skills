@@ -12,7 +12,7 @@ loss can be the intended end of a campaign.
 
 ## Start with the action the system must support
 
-Use the established [consumer and Assay binding](../game-design/references/consumer-and-assay-contract.md).
+Use the established [consumer and Assay binding](references/game-design/references/consumer-and-assay-contract.md).
 For a direct invocation, establish that binding before a dependent operation.
 Reuse the current task's supplied intent, rule version and state; request only
 missing facts that change this decision. A fully specified invented game needs
@@ -59,22 +59,22 @@ reference includes a complete synthetic example and a legitimate alternative.
 
 ## Compose at the owned boundary
 
-Read [actor knowledge](../gameplay-design/references/entities.md) when a saved
+Read [actor knowledge](references/gameplay-design/references/entities.md) when a saved
 fact or unlock changes what an actor may know. Read
-[learning and help](../game-information-design/references/learning-and-help.md)
+[learning and help](references/game-information-design/references/learning-and-help.md)
 when the question concerns a person's understanding or use of an ability.
-Read [conditional story](../game-world-narrative-design/references/conditional-story.md)
+Read [conditional story](references/game-world-narrative-design/references/conditional-story.md)
 when history, one-time events or changed resources affect a scene. Read
-[compose a change](../game-design/references/relations-and-context.md#compose-a-change)
+[compose a change](references/game-design/references/relations-and-context.md#compose-a-change)
 when two rules respond to the same event, such as one action that both pays a
 reward and counts toward another rule.
 
-Use [participation](../game-participation-design/SKILL.md) for joint authority,
+Use [participation](references/game-participation-design/method.md) for joint authority,
 access, return and paid or timed participation. This skill owns the game state
 transformation; participation owns how people choose or use it. Use
-[content design](../game-content-design/SKILL.md) when the unlock needs a
+[content design](references/game-content-design/method.md) when the unlock needs a
 revised range of encounters. The shared
-[environment contracts](../game-design/references/environment-contracts.md)
+[environment contracts](references/game-design/references/environment-contracts.md)
 bind calculations, saves, imports and runtime observations to their actual scope.
 
 Preserve meaningful alternatives: accumulating advantage, intentional scarcity,

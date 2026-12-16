@@ -63,12 +63,12 @@ read its specific reference when only that established relation is needed.
 
 | Object to create or revise | Procedure |
 | --- | --- |
-| Action, actor, space, encounter, clocks or free audiovisual form | [Gameplay](../gameplay-design/SKILL.md) |
-| Inference, learning or cognitive help | [Information](../game-information-design/SKILL.md) |
-| World, character relationships, conditional event or dramatic scene | [World and narrative](../game-world-narrative-design/SKILL.md) |
-| Resources, access, development, loss or game state transfer | [Systems](../game-systems-design/SKILL.md) |
-| Joint decision, matching, accessible action, stopping or paid time | [Participation](../game-participation-design/SKILL.md) |
-| Authored repertoire, generation, selection or encountered distribution | [Content](../game-content-design/SKILL.md) |
+| Action, actor, space, encounter, clocks or free audiovisual form | [Gameplay](references/gameplay-design/method.md) |
+| Inference, learning or cognitive help | [Information](references/game-information-design/method.md) |
+| World, character relationships, conditional event or dramatic scene | [World and narrative](references/game-world-narrative-design/method.md) |
+| Resources, access, development, loss or game state transfer | [Systems](references/game-systems-design/method.md) |
+| Joint decision, matching, accessible action, stopping or paid time | [Participation](references/game-participation-design/method.md) |
+| Authored repertoire, generation, selection or encountered distribution | [Content](references/game-content-design/method.md) |
 | Language, device, display or material changes a game relation | [Adaptation](references/adaptation.md) |
 | Files, calculations, time, geometry, runtime, saves, views, data or human material | [Environment contracts](references/environment-contracts.md) |
 | A glTF/GLB artifact's format, accessors or local resource references | [glTF conformance](references/gltf-artifacts.md) |

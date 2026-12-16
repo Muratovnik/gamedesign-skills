@@ -53,9 +53,9 @@ participant may stop before committing an action and receive no mark.
 
 The [ready-to-copy catalog](../assets/harbor-repertoire.json) contains these
 rules and the selection schedules below. Reading E's implementation of a
-refusal requires [shared play](../../game-participation-design/references/shared-play.md).
+refusal requires [shared play](game-participation-design/references/shared-play.md).
 An actual timed action or visibility claim uses
-[actions and time](../../gameplay-design/references/actions-and-time.md).
+[actions and time](gameplay-design/references/actions-and-time.md).
 
 Remove the names: A and B still coincide in available actions, cost, duration
 and resulting state. C changes a state-dependent timing decision, D leaves
@@ -171,8 +171,8 @@ and identify who delivered it. The following rules define all dependent data:
    at Quay finishes retrieval; an early spoken guess alone does not do so.
 
 Actor knowledge and how observations authorize dialogue use
-[entities](../../gameplay-design/references/entities.md). Building the full
-deductive challenge uses [inference](../../game-information-design/references/inference.md);
+[entities](gameplay-design/references/entities.md). Building the full
+deductive challenge uses [inference](game-information-design/references/inference.md);
 this small example demonstrates generation consistency and presentation.
 
 Two concrete generated outputs are:

@@ -54,7 +54,7 @@ provides another sufficient route in the original version. In an altered
 version the tower shutter was closed: Vale heard the bell but could not see the
 wheel. Change V to that limited account. P and T still support the conclusion;
 retaining the old eyewitness line would violate
-[actor knowledge](../../gameplay-design/references/entities.md#actor-knowledge).
+[actor knowledge](gameplay-design/references/entities.md#actor-knowledge).
 
 The council accepts a named operator or automatic cause as a one-time committed answer, including
 an early correct answer. The participant may optionally cite grounds, but no
@@ -89,13 +89,13 @@ the search itself may be the valued activity. Neither policy is universal.
 
 For help, hand the specific intellectual work to
 [learning and help](learning-and-help.md#choose-what-help-does). For evidence
-produced by world changes, use [world relations](../../game-world-narrative-design/references/world-relations.md).
+produced by world changes, use [world relations](game-world-narrative-design/references/world-relations.md).
 For scene effects and testimony after commitment, use
-[conditional story](../../game-world-narrative-design/references/conditional-story.md).
+[conditional story](game-world-narrative-design/references/conditional-story.md).
 Joint generation of facts, witnesses and clues belongs with
-[repertoire](../../game-content-design/references/repertoire.md), preserving these
+[repertoire](game-content-design/references/repertoire.md), preserving these
 dependencies. A language-dependent clue also needs the
-[adaptation](../../game-design/references/adaptation.md) contract.
+[adaptation](game-design/references/adaptation.md) contract.
 
 ## Basis and transfer boundary
 

@@ -25,7 +25,7 @@ Use only the context that changes the decision:
 These are semantic questions, not mandatory JSON fields. A small scene may fit
 on a page; a campaign may need existing data models. Keep game truth, a character's
 belief, a player's observation and the designer's explanation distinct. The
-canonical character-knowledge procedure is [entities](../../gameplay-design/references/entities.md).
+canonical character-knowledge procedure is [entities](gameplay-design/references/entities.md).
 
 ## A worked construction: the Signal House
 

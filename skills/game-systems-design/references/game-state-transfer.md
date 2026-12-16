@@ -19,7 +19,7 @@ Obtain both rule versions, original states, stable identities, mode exceptions,
 the triggering outcome, roster changes and the accepted meaning of preservation.
 Read the consumer of the new state, not only the serializer. Bind authorized
 operations on real data through the shared
-[environment contract](../../game-design/references/environment-contracts.md).
+[environment contract](game-design/references/environment-contracts.md).
 
 Write `next = transfer(previous, outcome, roster, rules)` for the relevant
 parts; do not impose a universal save schema. A balance, character, account,
@@ -38,9 +38,9 @@ history when it no longer grants an action.
 | Paid or timed right | Retain owner/expiry or apply agreed replacement | Does a valid path to the named activity remain? |
 
 Game knowledge follows
-[the actor-knowledge procedure](../../gameplay-design/references/entities.md).
+[the actor-knowledge procedure](gameplay-design/references/entities.md).
 Story history follows
-[conditional story](../../game-world-narrative-design/references/conditional-story.md).
+[conditional story](game-world-narrative-design/references/conditional-story.md).
 This procedure specifies their boundary transformation without redefining who
 may know a fact or what makes an event canonical.
 
@@ -147,8 +147,8 @@ Distinguish rejected input, partial migration, unresolved policy and refuted
 preservation. A parser success confirms format acceptance. Round-trip equality
 confirms only compared fields. Neither establishes that the next quest has
 its required action or that a returning person understands the situation.
-Use [access and return](../../game-participation-design/references/access-and-return.md)
-for participation and [paid and timed rights](../../game-participation-design/references/paid-and-timed-rights.md)
+Use [access and return](game-participation-design/references/access-and-return.md)
+for participation and [paid and timed rights](game-participation-design/references/paid-and-timed-rights.md)
 for entitlement semantics.
 
 ## Source anchors

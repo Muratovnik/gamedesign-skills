@@ -189,7 +189,7 @@ canal,” deduct fuel and put cargo on the far bank. An unlock log checks
 acquisition only. If the new route has no cost, risk or disadvantage, decide
 whether it intentionally replaces the old route or erases a desired choice.
 If Bo cannot identify where to use it, consult
-[learning and help](../../game-information-design/references/learning-and-help.md).
+[learning and help](game-information-design/references/learning-and-help.md).
 Adding experience does not answer that difficulty.
 
 Alternate progression can preserve an irreversible career, allow free loadout
@@ -206,7 +206,7 @@ it cannot establish that people will discover or use it at scale.
 
 For observed flows retain units, holder, operation meaning, build, cohort and
 missing events. Use the shared
-[environment contracts](../../game-design/references/environment-contracts.md)
+[environment contracts](game-design/references/environment-contracts.md)
 for operations and evidence. If the rule changes repeated loss or changes its
 holder at a boundary, continue through [loss](loss-and-continuation.md) or
 [state transfer](game-state-transfer.md).

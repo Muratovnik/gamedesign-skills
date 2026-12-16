@@ -49,10 +49,10 @@ is delivered or a question is written on the petition. Revisit the place to see
 the change. Those are authored state changes, not an autonomous social simulation.
 
 The same fragment can support an investigation by connecting the drum to
-[inference](../../game-information-design/references/inference.md). The answer
+[inference](game-information-design/references/inference.md). The answer
 does not itself explain whether the diversion was justified. Different roles
 can value the lost work and protected shelter differently. Use the canonical
-[actor knowledge](../../gameplay-design/references/entities.md#actor-knowledge)
+[actor knowledge](gameplay-design/references/entities.md#actor-knowledge)
 to decide what each speaker can claim and why it might withhold or dispute it.
 
 ## Change a relation and reconstruct its manifestations
@@ -73,7 +73,7 @@ water. Make a real change in what can happen:
 The refuge benefit remains, while the cost has a different temporal shape.
 Propagate that into an affected scene through
 [conditional story](conditional-story.md), and into reusable resource dynamics
-through [resources and development](../../game-systems-design/references/resources-and-development.md)
+through [resources and development](game-systems-design/references/resources-and-development.md)
 when the broader economy is actually part of the task. This fragment needs only
 the two-unit reserve state to define its local action.
 

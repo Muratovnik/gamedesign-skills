@@ -30,7 +30,7 @@ material according to what must operate independently.
    ownership, a speaker's knowledge, scene eligibility and selection priority
    may differ. Give them separate representations only when their combinations
    matter. Use one stage number if the stages really are exclusive. Apply
-   [actor knowledge](../gameplay-design/references/entities.md#actor-knowledge)
+   [actor knowledge](references/gameplay-design/references/entities.md#actor-knowledge)
    before composing testimony or reactions to unseen events.
 4. **Compose the meaningful variant.** Replay the scene after a different act,
    an absent optional preparation, an interruption or a changed world relation.
@@ -52,20 +52,20 @@ material according to what must operate independently.
 | Dramatic choice, reveal, refusal, pause or expressive consequence | [Dramatic function](references/conditional-story.md#compose-dramatic-function) | Preparation, performed action, response and surviving consequence |
 | An actual Ink source, compiled story, choice trace or native save must be delivered or checked | [Ink artifacts](references/ink-artifacts.md) | A compiled story and selected runtime observations, with an optional save/resume handoff |
 
-For cross-owner work, use [relations and context](../game-design/references/relations-and-context.md).
+For cross-owner work, use [relations and context](references/game-design/references/relations-and-context.md).
 For actual project artifacts, operations and general methods, use the
-[consumer and Assay contract](../game-design/references/consumer-and-assay-contract.md)
-and [environment contracts](../game-design/references/environment-contracts.md).
+[consumer and Assay contract](references/game-design/references/consumer-and-assay-contract.md)
+and [environment contracts](references/game-design/references/environment-contracts.md).
 
 ## Keep each relationship with its owner
 
-[Entities](../gameplay-design/references/entities.md) owns knowledge and role
-execution. [Inference](../game-information-design/references/inference.md) owns
-the participant's grounds for an answer, and [learning and help](../game-information-design/references/learning-and-help.md)
-owns what a journal or hint does for them. [Game state transfer](../game-systems-design/references/game-state-transfer.md)
+[Entities](references/gameplay-design/references/entities.md) owns knowledge and role
+execution. [Inference](references/game-information-design/references/inference.md) owns
+the participant's grounds for an answer, and [learning and help](references/game-information-design/references/learning-and-help.md)
+owns what a journal or hint does for them. [Game state transfer](references/game-systems-design/references/game-state-transfer.md)
 owns what survives a save, campaign boundary or migration; this skill determines
-what the restored values mean for the story. Read [access and return](../game-participation-design/references/access-and-return.md)
-when scene interruption changes participation, and [repertoire](../game-content-design/references/repertoire.md)
+what the restored values mean for the story. Read [access and return](references/game-participation-design/references/access-and-return.md)
+when scene interruption changes participation, and [repertoire](references/game-content-design/references/repertoire.md)
 when the fragment belongs to a selected or generated set.
 
 Internal consistency can support a fictional construction. It does not establish

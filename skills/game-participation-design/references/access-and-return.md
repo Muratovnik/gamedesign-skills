@@ -28,10 +28,10 @@ Record the step at which the intended action becomes unavailable:
 | Execute | Reachable control, remapping, token assistant or shared control | Who chooses and who merely performs the chosen act |
 | Learn the result | Accessible confirmation and changed-state display | Whether the player can correct a mistaken action |
 
-Use [learning and help](../../game-information-design/references/learning-and-help.md)
+Use [learning and help](game-information-design/references/learning-and-help.md)
 when an aid changes inference, memory or learning. That procedure owns cognitive
 help; this one owns its participation path. Use
-[actor knowledge](../../gameplay-design/references/entities.md) when a new
+[actor knowledge](gameplay-design/references/entities.md) when a new
 channel affects hidden information.
 
 Choose the relation to preserve or deliberately replace. Permanent help may be
@@ -111,9 +111,9 @@ continued play and fictional content. It demonstrates a designed procedure,
 not an assurance that every group can use a signal without pressure. [SC]
 The concrete accounting below is an original extension for this example.
 
-Use [conditional story](../../game-world-narrative-design/references/conditional-story.md)
+Use [conditional story](game-world-narrative-design/references/conditional-story.md)
 for canon and downstream scene conditions, and
-[game state transfer](../../game-systems-design/references/game-state-transfer.md)
+[game state transfer](game-systems-design/references/game-state-transfer.md)
 for the resulting state transformation. A declared “skip” must not silently
 become a rollback, and a declared cancellation must settle dependent costs.
 
