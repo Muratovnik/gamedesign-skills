@@ -1,6 +1,11 @@
 {
   "name": "game-design",
   "version": "0.3.0",
-  "description": "Game design skills for playable rules, systems, scenes, and prototypes, with inspectable examples.",
-  "license": "MIT"
+  "description": "Design game mechanics, puzzles, economies and branching stories around what players can see, choose and do. Turn those choices into playable rules.",
+  "author": {
+    "name": "Nikolai Muratov",
+    "url": "https://github.com/Muratovnik"
+  },
+  "license": "MIT",
+  "icon": "./assets/game-design.png"
 }

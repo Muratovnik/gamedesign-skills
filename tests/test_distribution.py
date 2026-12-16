@@ -123,6 +123,20 @@ class ReleaseBoundary(unittest.TestCase):
                 self.assertEqual(archive.namelist(), ["game-design/" + item["path"] for item in a["files"]])
                 self.assertIn("game-design/.agents/plugins/marketplace.json", archive.namelist())
                 self.assertIn("game-design/.claude-plugin/marketplace.json", archive.namelist())
+                portable = json.loads(archive.read("game-design/plugin.json"))
+                google = json.loads(archive.read("game-design/.antigravity-plugin/plugin.json"))
+                interface = portable["extensions"]["com.openai"]["interface"]
+                self.assertEqual(portable["author"]["name"], interface["developerName"])
+                self.assertEqual(google["author"], portable["author"])
+                self.assertLessEqual(len(interface["shortDescription"]), 30)
+                self.assertIn("game-design/docs/privacy.md", archive.namelist())
+                claude = json.loads(archive.read("game-design/.claude-plugin/plugin.json"))
+                for icon in (interface["logo"], interface["composerIcon"], google["logo"], claude["icon"]):
+                    image = archive.read("game-design/" + icon.removeprefix("./"))
+                    self.assertTrue(image.startswith(b"\x89PNG\r\n\x1a\n"))
+                    width = int.from_bytes(image[16:20], "big")
+                    self.assertGreaterEqual(width, 128)
+                    self.assertEqual(width, int.from_bytes(image[20:24], "big"))
                 self.assertFalse(any("evals" in Path(n).parts or ".git" in Path(n).parts for n in archive.namelist()))
                 archive.extractall(base / "relocated")
             copied = base / "relocated/game-design"

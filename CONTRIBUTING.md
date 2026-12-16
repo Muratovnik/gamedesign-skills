@@ -56,6 +56,20 @@ If either changes, regenerate derived client projections with
 `python tools/render.py` and check them with `python tools/render.py --check`.
 Keep marketplace and plugin files derived from the inventory.
 
+For a skills-only OpenAI submission, run the following from the repository
+root at the reviewed commit. Create `dist/` if needed and pick a new output
+name for each build. The ZIP
+places the portable manifest at the root and keeps each skill beside its
+dependencies. The full source release uses a different layout.
+
+```sh
+git archive --format=zip --output=dist/game-design-plugin.zip HEAD plugin.json assets/game-design.png skills LICENSE docs/privacy.md
+```
+
+Check the archive against the selected commit before upload. For Antigravity,
+run `agy plugin validate --json .` and review findings for the active
+`.antigravity-plugin/plugin.json` and the bundled files before submitting.
+
 Review the source changes before adding an Assay revision. Generate its binding with
 `python -B tools/update_assay_binding.py --assay-root ASSAY_ROOT --revision COMMIT --output BINDING_PATH`.
 Supply a clean checkout of the exact reviewed commit and a path under

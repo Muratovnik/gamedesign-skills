@@ -1,9 +1,10 @@
 {
   "name": "game-design-source",
   "owner": {
-    "name": "game-design"
+    "name": "Nikolai Muratov",
+    "url": "https://github.com/Muratovnik"
   },
-  "description": "Game design skills for playable rules, systems, scenes, and prototypes, with inspectable examples.",
+  "description": "Design game mechanics, puzzles, economies and branching stories around what players can see, choose and do. Turn those choices into playable rules.",
   "metadata": {
     "version": "0.3.0"
   },

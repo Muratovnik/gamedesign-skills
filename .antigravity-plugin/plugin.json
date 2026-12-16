@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "game-design",
+  "version": "0.3.0",
+  "description": "Design game mechanics, puzzles, economies and branching stories around what players can see, choose and do. Turn those choices into playable rules.",
+  "author": {
+    "name": "Nikolai Muratov",
+    "url": "https://github.com/Muratovnik"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Muratovnik/gamedesign-skills",
+  "repository": "https://github.com/Muratovnik/gamedesign-skills",
+  "keywords": [
+    "game-design",
+    "gameplay",
+    "puzzles",
+    "narrative",
+    "prototyping"
+  ],
+  "displayName": "Game Design",
+  "logo": "./assets/game-design.png",
+  "suggestedPrompts": [
+    "Adapt a four-line acrostic for a phone that shows one line at a time. Keep the clue fair.",
+    "Tune the timing of a dodge and give me two situations to try in a prototype.",
+    "Design a branching scene where a promise changes which routes the player can take later."
+  ]
+}

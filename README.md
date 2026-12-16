@@ -240,4 +240,6 @@ For tasks that also use [Assay](https://github.com/Muratovnik/assay), see
 
 ## Contributing and license
 
+[Privacy policy](docs/privacy.md) · [Support and bug reports](https://github.com/Muratovnik/gamedesign-skills/issues)
+
 [Contributing guide](CONTRIBUTING.md) · [MIT License](LICENSE) · [Plugin schema notices](NOTICE.md)

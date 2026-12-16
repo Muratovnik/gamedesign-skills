@@ -40,7 +40,11 @@ PUBLIC_ROOT_DIRECTORIES = frozenset({
     "tests",
     "tools",
 })
-PUBLIC_NESTED_FILES = frozenset({".agents/plugins/marketplace.json"})
+PUBLIC_NESTED_FILES = frozenset({
+    ".agents/plugins/marketplace.json",
+    ".antigravity-plugin/plugin.json",
+    "assets/game-design.png",
+})
 PUBLIC_GITHUB_FILES = frozenset({"relkit", "relkit.pin", "relkit.ps1"})
 PUBLIC_GITHUB_DIRECTORIES = frozenset({"workflows"})
 

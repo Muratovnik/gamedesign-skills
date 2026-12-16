@@ -2,12 +2,41 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "game-design",
   "version": "0.3.0",
-  "description": "Game design skills for playable rules, systems, scenes, and prototypes, with inspectable examples.",
+  "description": "Design game mechanics, puzzles, economies and branching stories around what players can see, choose and do. Turn those choices into playable rules.",
+  "author": {
+    "name": "Nikolai Muratov",
+    "url": "https://github.com/Muratovnik"
+  },
   "license": "MIT",
+  "homepage": "https://github.com/Muratovnik/gamedesign-skills",
+  "repository": "https://github.com/Muratovnik/gamedesign-skills",
   "keywords": [
     "game-design",
     "gameplay",
+    "puzzles",
     "narrative",
     "prototyping"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Game Design",
+        "shortDescription": "Design playable game mechanics",
+        "longDescription": "Work through a game design problem with concrete rules, examples and edge cases. Tune a dodge, balance a resource loop or adapt a puzzle across languages and screens. Use the results to plan a prototype and decide what to observe in playtests. The skills cannot tell you how real players will respond without playtest evidence.",
+        "developerName": "Nikolai Muratov",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/Muratovnik/gamedesign-skills",
+        "supportURL": "https://github.com/Muratovnik/gamedesign-skills/issues",
+        "privacyPolicyURL": "https://github.com/Muratovnik/gamedesign-skills/blob/main/docs/privacy.md",
+        "termsOfServiceURL": "https://github.com/Muratovnik/gamedesign-skills/blob/main/LICENSE",
+        "defaultPrompt": [
+          "Adapt a four-line acrostic for a phone that shows one line at a time. Keep the clue fair.",
+          "Tune the timing of a dodge and give me two situations to try in a prototype.",
+          "Design a branching scene where a promise changes which routes the player can take later."
+        ],
+        "composerIcon": "./assets/game-design.png",
+        "logo": "./assets/game-design.png"
+      }
+    }
+  }
 }
