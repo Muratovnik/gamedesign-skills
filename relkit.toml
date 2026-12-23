@@ -52,13 +52,15 @@ version_file = "VERSION"
 version_pattern = '^([0-9]+\.[0-9]+\.[0-9]+)$'
 assets = ["gamedesign-skills-{version}-source.zip", "SHA256SUMS"]
 checksum_file = "SHA256SUMS"
+# The first Python on PATH need not carry requirements-dev.txt: the script keeps an
+# environment that does and runs each check there. The build and the smoke need none.
 checks = [
-  ["{python}", "-B", "tools/check.py"],
-  ["{python}", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
-  ["{python}", "-B", "-m", "unittest", "discover", "-s", "examples/adaptation", "-p", "test_*.py", "-v"],
-  ["{python}", "-B", "-m", "unittest", "discover", "-s", "examples/analysis-lab", "-p", "test_*.py", "-v"],
-  ["{python}", "-B", "-m", "unittest", "discover", "-s", "examples/godot-episode", "-p", "test_*.py", "-v"],
-  ["{python}", "-B", "-m", "unittest", "discover", "-s", "examples/design-studies/harbour-of-echoes", "-p", "test_*.py", "-v"],
+  ["{python}", "-B", "tools/with_requirements.py", "tools/check.py"],
+  ["{python}", "-B", "tools/with_requirements.py", "-m", "unittest", "discover", "-s", "tests", "-v"],
+  ["{python}", "-B", "tools/with_requirements.py", "-m", "unittest", "discover", "-s", "examples/adaptation", "-p", "test_*.py", "-v"],
+  ["{python}", "-B", "tools/with_requirements.py", "-m", "unittest", "discover", "-s", "examples/analysis-lab", "-p", "test_*.py", "-v"],
+  ["{python}", "-B", "tools/with_requirements.py", "-m", "unittest", "discover", "-s", "examples/godot-episode", "-p", "test_*.py", "-v"],
+  ["{python}", "-B", "tools/with_requirements.py", "-m", "unittest", "discover", "-s", "examples/design-studies/harbour-of-echoes", "-p", "test_*.py", "-v"],
 ]
 build = [["{python}", "-B", "tools/release.py", "build", "--output", "{assets}", "--version", "{version}"]]
 smoke = [["{python}", "-B", "tools/smoke.py", "--assets", "{assets}", "--version", "{version}", "--temp", "{temp}/gamedesign-smoke"]]

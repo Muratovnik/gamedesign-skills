@@ -1,5 +1,5 @@
 # Isolated maintainer tooling. Runtime script dependencies live beside scripts.
-PyYAML==6.0.3
+PyYAML==6.0.4
 markdown-it-py==4.2.0
 jsonschema==4.26.0
 attrs==26.1.0

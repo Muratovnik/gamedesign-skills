@@ -44,10 +44,11 @@ git status --short
 .github/relkit audit --history --owner
 ```
 
-Run from the repository root. Start candidate preparation with the project's
-Python 3.11+ virtual environment active and the development dependencies installed
-as described in [Contributing](../CONTRIBUTING.md#run-the-maintainer-checks).
-Release Kit runs the configured Python checks using the interpreter on PATH.
+Run from the repository root. Release Kit starts the configured checks with the
+first Python on PATH, which must be 3.11 or newer. Each check runs in an
+environment that `tools/with_requirements.py` keeps in `.cache/tools-env`: the
+script builds it from that Python and rebuilds it when `requirements-dev.txt`
+changes.
 `git status --short` must print no paths before the audit, and the audit must pass
 before candidate preparation.
 
